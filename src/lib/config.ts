@@ -16,13 +16,13 @@ export const CANONICAL_SITE_URL = 'https://truongsoftware.com' as const;
 
 export const personalInfo = {
   name: "Dao Quang Truong",
-  role: "Middle+ Fullstack Developer",
-  bio: "Middle+ full-stack engineer specializing in TypeScript, React, Next.js, Node.js, NestJS, C#, PostgreSQL, reporting workflows, and cross-platform products. Proven track record of leading engineering teams, modernizing legacy services, and delivering reliable enterprise products for VIETIS, Viettel, and Naver.",
-  location: "Ninh Binh, Vietnam",
+  role: "Fullstack Engineer at VietIS",
+  bio: "Fullstack engineer at VietIS with 6 years of experience building web, mobile, and desktop products. Current work uses NestJS, PostgreSQL, Next.js, and C#, including a Japanese school-management and OCR assessment platform and an enterprise ERP reporting system. Earlier roles include Blameo (outsourcing for Viettel Group), CMC Global, and NTQ Solution. Independent work includes RateConFlow and AI-assisted developer tools.",
+  location: "Hanoi, Vietnam",
   phone: "(+84) 96 906 9035",
   email: "truongdq.dev@gmail.com",
-  website: "porfolio-truongdq.vercel.app",
-  githubUsername: "truongnat",
+  website: "https://truongsoftware.com",
+  githubUsername: "2tsoftwareapp",
   focusAreas: [
     'Full-stack Application Engineering',
     'Backend & API Development',
@@ -50,9 +50,6 @@ export const personalInfo = {
   resumeUrl: "/Dao_Quang_Truong_CV.pdf",
   stats: [
     { label: 'Years engineering', value: '6+' },
-    { label: 'Engineers mentored', value: '8+' },
-    { label: 'API latency reduced', value: '50%' },
-    { label: 'Runtime tests passing', value: '183' }
   ]
 };
 
@@ -75,8 +72,8 @@ export const appInfo = {
 };
 
 export const seo = {
-  title: "Dao Quang Truong | Middle+ Fullstack Developer",
-  description: "Middle+ full-stack engineer specializing in TypeScript, React, Next.js, Node.js, NestJS, C#, PostgreSQL, and cross-platform systems.",
+  title: "Dao Quang Truong | Fullstack Engineer at VietIS",
+  description: "Fullstack engineer at VietIS. TypeScript, React, Next.js, NestJS, PostgreSQL, and C#, with 6 years building cross-platform products.",
   keywords: [
     'portfolio',
     'developer',
@@ -136,7 +133,7 @@ export const skillsConfig = {
       subSections: [
         {
           label: 'Core',
-          skills: ['TypeScript', 'React Native', 'Electron.js', 'Vue.js', 'Flutter', 'Nuxt.js', 'Next.js'],
+          skills: ['TypeScript', 'React', 'Next.js', 'TanStack', 'React Native', 'Electron.js', 'Vue.js', 'Flutter', 'Nuxt.js'],
           highlight: 'Advanced in building unified cross-platform solutions across Web, Mobile, and Desktop.'
         },
         {
@@ -154,7 +151,7 @@ export const skillsConfig = {
       subSections: [
         {
           label: 'Backend',
-          skills: ['Node.js (NestJS/Express)', 'Python', 'PostgreSQL']
+          skills: ['Node.js (NestJS/Express)', 'C#', 'Python', 'PostgreSQL']
         },
         {
           label: 'Infrastructure',
@@ -217,7 +214,7 @@ export const workExperience: Experience[] = [
     id: 'blameo',
     role: 'Software Engineer / Team Leader',
     company: 'Blameo (Outsourcing for Viettel Group)',
-    period: 'Jun 2022 – Present',
+    period: 'Jun 2022 – Feb 2026',
     achievements: [
       'Engineering Leadership: Led and mentored a cross-functional team of 8 engineers. Scaled the engineering department by designing a rigorous technical interview framework and established a structured mentorship program for interns.',
       'Backend Architecture: Refactored legacy Node.js services reducing API latency by 50% and improving system reliability during peak loads.',
@@ -248,6 +245,104 @@ export const workExperience: Experience[] = [
 ];
 
 export const projectsConfig: Project[] = [
+
+  {
+    id: 'rateconflow',
+    title: 'RateConFlow',
+    role: 'Author',
+    period: '2026 – Present',
+    description: 'Logistics product for broker rate-confirmation PDF extraction, factoring packets, and QuickBooks Online.',
+    techStack: ['Next.js'],
+    categories: ['Web', 'Product'],
+    achievements: [
+      'Extracts data from broker rate confirmation PDFs.',
+      'Builds factoring packets and integrates with QuickBooks Online.',
+    ],
+    link: 'https://rateconflow.2tsoftware.app',
+  },
+  {
+    id: 'ai-agentic-systems',
+    title: 'AI & Agentic Systems',
+    role: 'Personal project',
+    period: 'Jan 2024 – Present',
+    description: 'Independent work on AI-assisted developer workflows and multi-agent approaches to the software development lifecycle. Public work in this area includes aix.',
+    techStack: ['TypeScript', 'Rust', 'Tauri'],
+    categories: ['Product'],
+    achievements: [
+      'Personal project, not a company or employer.',
+      'Public related work: aix, a local spec-kit desktop pipeline with approval gates.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/aix',
+  },
+  {
+    id: 'aix',
+    title: 'aix',
+    role: 'Author',
+    period: '2026 – Present',
+    description: 'A Tauri desktop app (Rust + React) that turns the spec-kit workflow into a local pipeline: specify, clarify, plan, tasks, and implement, with human approval gates.',
+    techStack: ['Rust', 'Tauri', 'React', 'TypeScript'],
+    categories: ['Open Source', 'Product'],
+    achievements: [
+      'Local specify → clarify → plan → tasks → implement pipeline with approval gates.',
+      'Supports multiple model providers and hybrid code search.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/aix',
+  },
+  {
+    id: 'quickshort',
+    title: 'Quickshort',
+    role: 'Author',
+    period: '2026 – Present',
+    description: 'A native Rust screenshot tool for macOS, Linux, and Windows: region capture, annotations, OCR, and optional recording. No Electron.',
+    techStack: ['Rust'],
+    categories: ['Open Source', 'Product'],
+    achievements: [
+      'Cross-platform native capture and annotation, with OCR.',
+      'Distributed via GitHub releases and a Homebrew tap.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/quickshort',
+  },
+  {
+    id: 'db-pro',
+    title: 'DB Pro',
+    role: 'Author',
+    period: '2026 – Present',
+    description: 'A native desktop database IDE for PostgreSQL and SQLite, built in Rust with egui/eframe (no WebView and no Node runtime). The README describes this as a 0.1.0 release candidate that is not yet set up for public distribution.',
+    techStack: ['Rust', 'PostgreSQL', 'SQLite'],
+    categories: ['Open Source', 'Product'],
+    achievements: [
+      'Native desktop IDE without a WebView or Node runtime.',
+      'Status: 0.1.0 release candidate; not yet set up for public distribution.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/db-pro',
+  },
+  {
+    id: 'tirai',
+    title: 'TIRAI',
+    role: 'Author',
+    period: '2026 – Present',
+    description: 'A test-evidence recorder: you describe a scenario; an agent runs it in a real browser or desktop app, can check a database in a second tab, and writes a subtitled MP4 plus HTML, Excel, and JUnit reports.',
+    techStack: ['Python'],
+    categories: ['Open Source', 'Product'],
+    achievements: [
+      'Scenario-first evidence capture for browser and desktop apps.',
+      'Produces a subtitled MP4 and HTML, Excel, and JUnit reports.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/TIRAI',
+  },
+  {
+    id: 'matchnext',
+    title: 'matchnext',
+    role: 'Author',
+    period: 'Nov 2026',
+    description: 'A ReDoS-hardened, zero-RegExp rewrite of picomatch-style glob matching. The README says the package is not yet published to npm.',
+    techStack: ['JavaScript'],
+    categories: ['Open Source'],
+    achievements: [
+      'Step-budgeted matcher that does not compile globs to RegExp.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/matchnext',
+  },
   {
     id: 'templatenext',
     title: 'TemplateNext',
@@ -255,15 +350,13 @@ export const projectsConfig: Project[] = [
     period: 'Nov 2026',
     description: 'A compile-to-JS template engine for Node.js and edge runtimes. A closed grammar compiles to a JavaScript function whose body holds only JSON literals and parser-owned identifiers, so template text never becomes code.',
     techStack: ['JavaScript', 'Node.js', 'Template Engine'],
-    categories: ['Open Source'],
+    categories: [],
     achievements: [
       'Closed grammar with interpolation, loops, conditionals, partials, filters, and helpers; no JS blocks.',
       'Code generation emits only JSON-stringified literals and parser-owned identifiers, never raw template text.',
       'HTML escaping by default; raw output requires a SafeHtml brand backed by a WeakSet.',
       'precompile() and load() for runtimes that block new Function, such as Workers and Vercel Edge.',
-      'Fastest on five of seven benchmark fixtures; 80 tests including a byte-for-byte oracle suite.',
     ],
-    link: 'https://github.com/2tsoftwareapp/templatenext',
   },
   {
     id: 'semvernext',
@@ -344,22 +437,22 @@ export const projectsConfig: Project[] = [
     title: 'RNUI — React Native UI Framework',
     role: 'Author & Maintainer',
     period: 'Mar 2026 – Present',
-    description: 'A high-performance, dual-layer UI design system for React Native (iOS + Android). 62+ components, 120+ icons, New Architecture ready. Published on npm as a monorepo with headless primitives, design tokens, styled components, and multi-brand themes.',
+    description: 'A shadcn-compatible component registry and UI system for React Native (iOS + Android). The project README currently lists 83 components, NativeWind and Uniwind variants, and 7 brand themes. Demo: https://rnui.vercel.app. npm: @truongdq01/ui.',
     techStack: ['React Native', 'TypeScript', 'Reanimated 3', 'Gesture Handler', 'Turbo', 'Bun', 'Changesets', 'npm'],
     categories: ['Mobile', 'Open Source'],
     achievements: [
       'Challenge: Build a production-grade React Native UI library that works for both design-system consumers (styled) and custom-style users (headless).',
       'Action: Designed dual-layer architecture — @truongdq01/headless (logic/state/a11y, zero styles) + @truongdq01/ui (styled, wraps headless). Added @truongdq01/tokens (design tokens) and @truongdq01/themes (multi-brand presets). Managed as Turborepo monorepo with Changesets for versioning.',
-      'Result: Published v1.0.1 to npm with 62+ components, 120+ icons, full TypeScript support, and React Native New Architecture compatibility. Zero-config theming with brand plugin system.',
+      'Result: The public README currently lists 83 components, NativeWind and Uniwind variants, and 7 brand themes.',
     ],
-    link: 'https://www.npmjs.com/package/@truongdq01/ui'
+    link: 'https://github.com/2tsoftwareapp/rnui',
   },
   {
     id: 'example-react',
     title: 'TanStack Full Demo',
     role: 'Fullstack Developer',
     period: 'Present',
-    description: 'A beginner-friendly dashboard showcasing all major TanStack libraries working together in a real app — Query, Table, Virtual, Form, Store, and Router. Built with TanStack Start (SSR), shadcn/ui, and Tailwind CSS v4, deployed on Vercel.',
+    description: 'A beginner-friendly dashboard showcasing all major TanStack libraries working together in a real app — Query, Table, Virtual, Form, Store, and Router. Built with TanStack Start (SSR), shadcn/ui, and Tailwind CSS v4, deployed on Vercel. Source: https://github.com/2tsoftwareapp/example-react.',
     techStack: ['React 19', 'TypeScript', 'TanStack Start', 'TanStack Query', 'TanStack Table', 'TanStack Virtual', 'TanStack Form', 'TanStack Store', 'TanStack Router', 'shadcn/ui', 'Tailwind CSS v4', 'Vite', 'Nitro', 'Vercel'],
     categories: ['Web', 'Open Source'],
     achievements: [
@@ -376,7 +469,7 @@ export const projectsConfig: Project[] = [
     period: 'Present',
     description: 'Web app for downloading music and playlists from YouTube and SoundCloud as MP3 files. Runs entirely in the browser — audio conversion powered by ffmpeg.wasm (no server-side binaries). Clean developer-aesthetic UI aligned with portfolio design system.',
     techStack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'ffmpeg.wasm', '@ffmpeg/ffmpeg', 'TanStack Query', 'yt-dlp', 'Bun', 'Vercel'],
-    categories: ['Web', 'Open Source'],
+    categories: ['Web'],
     achievements: [
       'Challenge: Building a practical music downloader that works without server-side binaries, deployable on serverless platforms like Vercel.',
       'Action: Replaced server-side ffmpeg-static with ffmpeg.wasm for client-side audio conversion; built unified input that auto-detects SoundCloud vs YouTube URLs; redesigned UI to match portfolio dark zinc aesthetic with JetBrains Mono typography.',
@@ -530,7 +623,7 @@ export const uiStrings = {
     logo: 'TRUONG.DEV',
   },
   hero: {
-    eyebrow: 'Middle+ engineering profile',
+    eyebrow: 'Fullstack engineering profile',
     focusLabel: 'Core expertise',
     snapshotLabel: 'Career snapshot',
     currentFocusLabel: 'Current focus',
