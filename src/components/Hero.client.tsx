@@ -5,7 +5,8 @@ import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 import { ArrowRight, Mail, Download, MapPin } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { personalInfo, uiStrings } from '@/lib/config';
+import { configFor } from '@/lib/config-i18n';
+import type { Locale } from '@/lib/i18n';
 
 interface CTAButton {
   label: string;
@@ -15,6 +16,7 @@ interface CTAButton {
 }
 
 interface HeroProps {
+  lang?: Locale;
   title?: string;
   subtitle?: string;
   typingPhrases?: string[];
@@ -22,10 +24,17 @@ interface HeroProps {
 }
 
 export function HeroClient({
-  title = personalInfo.name,
-  subtitle = personalInfo.bio,
-  typingPhrases = personalInfo.typingPhrases,
-  ctaButtons = [
+  lang = 'en',
+  title,
+  subtitle,
+  typingPhrases,
+  ctaButtons,
+}: HeroProps) {
+  const { personalInfo, uiStrings } = configFor(lang);
+  const resolvedTitle = title ?? personalInfo.name;
+  const resolvedSubtitle = subtitle ?? personalInfo.bio;
+  const resolvedTypingPhrases = typingPhrases ?? personalInfo.typingPhrases;
+  const resolvedCtaButtons = ctaButtons ?? [
     {
       label: uiStrings.hero.cta.projects,
       href: '#projects',
@@ -44,16 +53,15 @@ export function HeroClient({
       variant: 'secondary' as const,
       icon: <Mail className="h-4 w-4" />,
     },
-  ],
-}: HeroProps) {
-  const [typingText, setTypingText] = useState(typingPhrases[0] ?? '');
+  ];
+  const [typingText, setTypingText] = useState(resolvedTypingPhrases[0] ?? '');
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const shouldReduceMotion = useSafeReducedMotion();
 
   // Typing animation effect
   useEffect(() => {
-    const currentPhrase = typingPhrases[phraseIndex];
+    const currentPhrase = resolvedTypingPhrases[phraseIndex];
     const typingSpeed = isDeleting ? 50 : 100;
     const pauseTime = isDeleting ? 500 : 2000;
 
@@ -65,7 +73,7 @@ export function HeroClient({
         } else if (isDeleting && typingText === '') {
           // Move to next phrase
           setIsDeleting(false);
-          setPhraseIndex((prev) => (prev + 1) % typingPhrases.length);
+          setPhraseIndex((prev) => (prev + 1) % resolvedTypingPhrases.length);
         } else if (isDeleting) {
           // Delete character
           setTypingText(currentPhrase.substring(0, typingText.length - 1));
@@ -78,7 +86,7 @@ export function HeroClient({
     );
 
     return () => clearTimeout(timer);
-  }, [typingText, isDeleting, phraseIndex, typingPhrases]);
+  }, [typingText, isDeleting, phraseIndex, resolvedTypingPhrases]);
 
   // Animation variants
   const containerVariants: Variants = {
@@ -142,7 +150,7 @@ export function HeroClient({
               className="mt-6 text-5xl font-bold tracking-[-0.06em] text-foreground sm:text-6xl lg:text-8xl"
               variants={itemVariants}
             >
-              {title}
+              {resolvedTitle}
             </motion.h1>
 
             <motion.p
@@ -156,7 +164,7 @@ export function HeroClient({
               className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
               variants={itemVariants}
             >
-              {subtitle}
+              {resolvedSubtitle}
             </motion.p>
 
             <motion.ul
@@ -181,7 +189,7 @@ export function HeroClient({
               className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap"
               variants={itemVariants}
             >
-              {ctaButtons.map((button, index) => (
+              {resolvedCtaButtons.map((button, index) => (
                 <motion.a
                   key={index}
                   href={button.href}

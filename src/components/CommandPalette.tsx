@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, FileText, Home, User, Briefcase, Code, Mail, Radar, Clock } from 'lucide-react';
 import { navigate } from 'astro:transitions/client';
+import { localizePath, type Locale } from '@/lib/i18n';
 
 interface Post {
   title: string;
@@ -15,25 +16,55 @@ interface Post {
 
 interface CommandPaletteProps {
   posts?: Post[];
+  lang?: Locale;
 }
 
-export function CommandPalette({ posts = [] }: CommandPaletteProps) {
+export function CommandPalette({ posts = [], lang = 'en' }: CommandPaletteProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
+  const isVi = lang === 'vi';
+  const copy = isVi
+    ? {
+        placeholder: 'Nhập lệnh hoặc tìm kiếm...',
+        empty: 'Không có kết quả.',
+        navigation: 'Điều hướng',
+        blogPosts: 'Bài viết',
+        journalPosts: 'Nhật ký',
+        close: 'để đóng',
+        nav: {
+          home: 'Trang chủ', about: 'Giới thiệu', now: 'Now', skills: 'Kỹ năng',
+          techRadar: 'Tech Radar', experience: 'Kinh nghiệm', projects: 'Dự án',
+          blog: 'Blog', contact: 'Liên hệ',
+        },
+      }
+    : {
+        placeholder: 'Type a command or search...',
+        empty: 'No results found.',
+        navigation: 'Navigation',
+        blogPosts: 'Blog Posts',
+        journalPosts: 'Journal Logs',
+        close: 'to close',
+        nav: {
+          home: 'Home', about: 'About', now: 'Now', skills: 'Skills',
+          techRadar: 'Tech Radar', experience: 'Experience', projects: 'Projects',
+          blog: 'Blog', contact: 'Contact',
+        },
+      };
 
   const query = search.trim().toLowerCase();
   const blogPosts = posts.filter(p => p.type === 'blog');
   const journalPosts = posts.filter(p => p.type === 'journal');
+  const lp = (path: string) => localizePath(path, lang);
   const navigation = [
-    { href: '/', label: 'Home', icon: Home },
-    { href: '/#about', label: 'About', icon: User },
-    { href: '/now/', label: 'Now', icon: Clock },
-    { href: '/#skills', label: 'Skills', icon: Code },
-    { href: '/tech-radar/', label: 'Tech Radar', icon: Radar },
-    { href: '/#experience', label: 'Experience', icon: Briefcase },
-    { href: '/#projects', label: 'Projects', icon: Code },
-    { href: '/blog/', label: 'Blog', icon: FileText },
-    { href: '/#contact', label: 'Contact', icon: Mail },
+    { href: lp('/'), label: copy.nav.home, icon: Home },
+    { href: lp('/#about'), label: copy.nav.about, icon: User },
+    { href: lp('/now/'), label: copy.nav.now, icon: Clock },
+    { href: lp('/#skills'), label: copy.nav.skills, icon: Code },
+    { href: lp('/tech-radar/'), label: copy.nav.techRadar, icon: Radar },
+    { href: lp('/#experience'), label: copy.nav.experience, icon: Briefcase },
+    { href: lp('/#projects'), label: copy.nav.projects, icon: Code },
+    { href: lp('/blog/'), label: copy.nav.blog, icon: FileText },
+    { href: lp('/#contact'), label: copy.nav.contact, icon: Mail },
   ];
   const matchesQuery = (text: string) => text.toLowerCase().includes(query);
   const postMatches = (post: Post) =>
@@ -90,17 +121,17 @@ export function CommandPalette({ posts = [] }: CommandPaletteProps) {
                   autoFocus
                   value={search}
                   onValueChange={setSearch}
-                  placeholder="Type a command or search..."
+                  placeholder={copy.placeholder}
                   className="flex h-12 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground font-mono"
                 />
               </div>
               <Command.List className="max-h-[300px] sm:max-h-[400px] overflow-y-auto overflow-x-hidden p-2">
                 <Command.Empty className="py-6 text-center text-sm text-muted-foreground font-mono">
-                  No results found.
+                  {copy.empty}
                 </Command.Empty>
 
                 {visibleNav.length > 0 && (
-                <Command.Group heading="Navigation" className="text-xs font-medium text-muted-foreground px-2 py-1.5 font-mono mb-2">
+                <Command.Group heading={copy.navigation} className="text-xs font-medium text-muted-foreground px-2 py-1.5 font-mono mb-2">
                   {visibleNav.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -119,12 +150,12 @@ export function CommandPalette({ posts = [] }: CommandPaletteProps) {
                 )}
 
                 {visibleBlog.length > 0 && (
-                <Command.Group heading="Blog Posts" className="text-xs font-medium text-muted-foreground px-2 py-1.5 font-mono mb-2">
+                <Command.Group heading={copy.blogPosts} className="text-xs font-medium text-muted-foreground px-2 py-1.5 font-mono mb-2">
                     {visibleBlog.map((post) => (
                     <Command.Item
                         key={post.slug}
                         value={`${post.title} ${post.description ?? ''}`}
-                        onSelect={() => handleSelect(`/blog/${post.slug}/`)}
+                        onSelect={() => handleSelect(lp(`/blog/${post.slug}/`))}
                         className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground font-mono data-[selected=true]:bg-secondary/50 data-[selected=true]:text-foreground"
                     >
                         <FileText className="mr-2 h-4 w-4 shrink-0" />
@@ -135,12 +166,12 @@ export function CommandPalette({ posts = [] }: CommandPaletteProps) {
                 )}
 
                 {visibleJournal.length > 0 && (
-                <Command.Group heading="Journal Logs" className="text-xs font-medium text-muted-foreground px-2 py-1.5 font-mono mb-2">
+                <Command.Group heading={copy.journalPosts} className="text-xs font-medium text-muted-foreground px-2 py-1.5 font-mono mb-2">
                     {visibleJournal.map((post) => (
                     <Command.Item
                         key={post.slug}
                         value={`${post.title} ${post.description ?? ''}`}
-                        onSelect={() => handleSelect(`/journal/${post.slug}/`)}
+                        onSelect={() => handleSelect(lp(`/journal/${post.slug}/`))}
                         className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground font-mono data-[selected=true]:bg-secondary/50 data-[selected=true]:text-foreground"
                     >
                         <Clock className="mr-2 h-4 w-4 shrink-0" />
@@ -152,7 +183,7 @@ export function CommandPalette({ posts = [] }: CommandPaletteProps) {
               </Command.List>
               <div className="border-t border-border px-4 py-2 text-xs text-muted-foreground font-mono flex justify-end items-center bg-muted/30">
                 <div className="flex gap-1">
-                  <span className="bg-muted px-1.5 py-0.5 rounded border border-border">ESC</span> to close
+                  <span className="bg-muted px-1.5 py-0.5 rounded border border-border">ESC</span> {copy.close}
                 </div>
               </div>
             </Command>

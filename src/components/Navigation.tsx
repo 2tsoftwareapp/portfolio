@@ -2,11 +2,39 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { personalInfo, navLinks, uiStrings } from '@/lib/config';
+import { Menu, X, Languages } from 'lucide-react';
+import { navigate } from 'astro:transitions/client';
+import { configFor } from '@/lib/config-i18n';
+import { getNavLinks, localeNames, otherLocale, stripLocaleFromPathname, localizePath, type Locale } from '@/lib/i18n';
 
-export default function Navigation() {
+function LanguageSwitch({ lang }: { lang: Locale }) {
+  const target = otherLocale(lang);
+  const fallbackHref = lang === 'vi' ? '/' : '/vi/';
+
+  return (
+    <a
+      href={fallbackHref}
+      onClick={(e) => {
+        e.preventDefault();
+        const current = stripLocaleFromPathname(window.location.pathname);
+        navigate(localizePath(current, target));
+      }}
+      className="flex items-center gap-1.5 border border-border bg-card px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+      aria-label={`Switch language to ${localeNames[target]}`}
+    >
+      <Languages className="h-3 w-3" />
+      <span className={lang === 'en' ? 'text-primary' : ''}>EN</span>
+      <span className="text-muted-foreground/40">/</span>
+      <span className={lang === 'vi' ? 'text-primary' : ''}>VI</span>
+    </a>
+  );
+}
+
+export default function Navigation({ lang = 'en' }: { lang?: Locale }) {
   const [isOpen, setIsOpen] = useState(false);
+  const { personalInfo, uiStrings } = configFor(lang);
+  const links = getNavLinks(lang);
+  const homeHref = localizePath('/', lang);
 
   // Close menu on resize if screen becomes large
   useEffect(() => {
@@ -33,7 +61,7 @@ export default function Navigation() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-3">
-            <a href="/" className="text-xl font-bold font-mono tracking-tighter text-foreground hover:text-primary transition-colors duration-200">
+            <a href={homeHref} className="text-xl font-bold font-mono tracking-tighter text-foreground hover:text-primary transition-colors duration-200">
               {uiStrings.common.logo}
             </a>
             <div className="hidden sm:flex items-center gap-1.5 border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -44,7 +72,7 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6">
-            {navLinks.map(({ label, href }, index) => (
+            {links.map(({ label, href }, index) => (
               <a
                 key={label}
                 href={href}
@@ -57,10 +85,12 @@ export default function Navigation() {
                 <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-200 group-hover:w-full" />
               </a>
             ))}
+            <LanguageSwitch lang={lang} />
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center gap-3">
+            <LanguageSwitch lang={lang} />
             <button
               onClick={toggleMenu}
               className="p-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -84,7 +114,7 @@ export default function Navigation() {
           >
             <div className="flex flex-col items-center justify-center h-[calc(100vh-64px)] px-4">
               <div className="flex flex-col items-start gap-8 min-w-[200px]">
-                {navLinks.map(({ label, href }, index) => (
+                {links.map(({ label, href }, index) => (
                   <motion.a
                     key={label}
                     href={href}

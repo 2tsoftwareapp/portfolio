@@ -1,0 +1,27 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BlogPostPage from '@/components/pages/BlogPostPage.astro';
+import { getLangFromId, stripLangFromId } from '@/lib/i18n';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => data.published === true);
+
+	// Prefer vi translations, fall back to the en originals.
+	const bySlug = new Map<string, CollectionEntry<'blog'>>();
+	for (const post of posts) {
+		const slug = stripLangFromId(post.id);
+		const existing = bySlug.get(slug);
+		if (!existing || getLangFromId(post.id) === 'vi') bySlug.set(slug, post);
+	}
+
+	return [...bySlug.values()].map((post) => ({
+		params: { slug: stripLangFromId(post.id) },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const isFallback = getLangFromId(post.id) !== 'vi';
+---
+
+<BlogPostPage post={post} lang="vi" isFallback={isFallback} />

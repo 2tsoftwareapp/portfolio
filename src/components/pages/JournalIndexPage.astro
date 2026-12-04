@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { JournalContent } from '@/components/JournalContent';
+import type { Locale } from '@/lib/i18n';
+
+interface JournalLogMeta {
+  href: string;
+  slug: string;
+  title: string;
+  date: string;
+  type: 'day' | 'week' | 'month' | 'quarter' | 'year' | 'cycle';
+  summary?: string;
+  tags?: string[];
+}
+
+interface Props {
+  lang?: Locale;
+  logs: JournalLogMeta[];
+}
+
+const { lang = 'en', logs } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'Journal | Engineering Logbook',
+    description: 'My daily notes, weekly summaries, and long-term reflections on engineering and AI.',
+    headingA: 'Engineering',
+    headingB: 'Logbook',
+    leadA: 'Tracking progress across time cycles. From',
+    leadB: 'daily notes',
+    leadC: 'to',
+    leadD: '5-year visions',
+    leadEnd: '.',
+  },
+  vi: {
+    title: 'Journal | Nhật ký kỹ thuật',
+    description: 'Ghi chú hằng ngày, tổng kết tuần và những suy ngẫm dài hạn về kỹ thuật và AI.',
+    headingA: 'Nhật ký',
+    headingB: 'Kỹ thuật',
+    leadA: 'Theo dõi tiến trình qua các chu kỳ thời gian. Từ',
+    leadB: 'ghi chú hằng ngày',
+    leadC: 'tới',
+    leadD: 'tầm nhìn 5 năm',
+    leadEnd: '.',
+  },
+}[lang];
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+	<main class="min-h-screen py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+		{/* Background decorative elements */}
+		<div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" />
+
+		<div class="max-w-7xl mx-auto relative z-10">
+			{/* Header */}
+			<div class="mb-20 pt-8 max-w-3xl">
+				<h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 text-foreground text-deep-shadow">
+					<span class="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70 text-deep-shadow">
+						{copy.headingA}
+					</span>
+					<br />
+					<span class="text-primary text-deep-shadow">{copy.headingB}</span>
+				</h1>
+				<p class="text-xl text-muted-foreground leading-relaxed">
+					{copy.leadA} <span class="text-foreground font-medium">{copy.leadB}</span> {copy.leadC} <span class="text-foreground font-medium">{copy.leadD}</span>{copy.leadEnd}
+				</p>
+			</div>
+
+			<JournalContent client:load initialLogs={logs} lang={lang} />
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.text-deep-shadow {
+		text-shadow: 0 0 40px rgba(var(--primary), 0.2);
+	}
+</style>

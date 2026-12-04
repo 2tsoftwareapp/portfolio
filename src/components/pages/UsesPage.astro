@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Terminal, Coffee, Layers, Monitor } from 'lucide-react';
+import { dateLocales, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'Uses | Gear & Software',
+    description: 'A curated list of the hardware and software I use daily.',
+    subtitle: 'The hardware, software, and tools that power my workflow.',
+    updated: 'Updated',
+    categories: [
+      {
+        category: 'Workstation',
+        icon: Monitor,
+        items: [
+          { name: 'MacBook Pro 13"', desc: 'M1 Pro, 16GB RAM, 512GB. Just enough for the present time.' },
+          { name: 'Mac mini', desc: 'M4 Pro, 24GB unified memory, 512GB SSD. Added for local AI workflows and heavier multitasking.' },
+          { name: 'Dell 27" 2K Monitor', desc: 'Vertical setup for documentation and logs.' },
+          { name: 'Apple Magic Keyboard', desc: 'Synchronized with the Mac ecosystem, delivering an amazing experience.' },
+          { name: 'Apple Magic Mouse', desc: 'Complements the Magic Keyboard for a seamless experience.' },
+        ],
+      },
+      {
+        category: 'Development',
+        icon: Terminal,
+        items: [
+          { name: 'Antigravity', desc: 'A IDE AI, powered by Google.' },
+          { name: 'Warp', desc: 'Rust-based terminal. Blazing fast.' },
+          { name: 'Docker', desc: 'Containerization for everything.' },
+          { name: 'Postman', desc: 'API development and testing.' },
+        ],
+      },
+      {
+        category: 'Productivity',
+        icon: Layers,
+        items: [
+          { name: 'Notebook LLM', desc: 'NotebookLM is an AI-powered research and note-taking assistant developed by Google' },
+          { name: 'Notion', desc: 'Second brain for notes and project tracking.' },
+          { name: 'Figma', desc: 'For design systems and wireframing.' },
+        ],
+      },
+      {
+        category: 'Lifestyle',
+        icon: Coffee,
+        items: [
+          { name: 'Aeropress', desc: 'Fuel for coding sessions.' },
+          { name: 'Sony WH-1000XM5', desc: 'Noise cancelling for deep work.' },
+        ],
+      },
+    ],
+  },
+  vi: {
+    title: 'Uses | Thiết bị & phần mềm',
+    description: 'Danh sách phần cứng và phần mềm mình dùng hằng ngày.',
+    subtitle: 'Phần cứng, phần mềm và công cụ vận hành workflow của mình.',
+    updated: 'Cập nhật',
+    categories: [
+      {
+        category: 'Bàn làm việc',
+        icon: Monitor,
+        items: [
+          { name: 'MacBook Pro 13"', desc: 'M1 Pro, 16GB RAM, 512GB. Đủ dùng cho hiện tại.' },
+          { name: 'Mac mini', desc: 'M4 Pro, 24GB unified memory, 512GB SSD. Thêm để chạy AI local và multitask nặng.' },
+          { name: 'Màn Dell 27" 2K', desc: 'Đặt dọc để đọc tài liệu và log.' },
+          { name: 'Apple Magic Keyboard', desc: 'Đồng bộ hệ sinh thái Mac, trải nghiệm rất tốt.' },
+          { name: 'Apple Magic Mouse', desc: 'Đi cùng Magic Keyboard cho liền mạch.' },
+        ],
+      },
+      {
+        category: 'Phát triển',
+        icon: Terminal,
+        items: [
+          { name: 'Antigravity', desc: 'IDE AI của Google.' },
+          { name: 'Warp', desc: 'Terminal viết bằng Rust. Rất nhanh.' },
+          { name: 'Docker', desc: 'Container hóa mọi thứ.' },
+          { name: 'Postman', desc: 'Phát triển và test API.' },
+        ],
+      },
+      {
+        category: 'Năng suất',
+        icon: Layers,
+        items: [
+          { name: 'Notebook LLM', desc: 'NotebookLM — trợ lý nghiên cứu và ghi chú AI của Google.' },
+          { name: 'Notion', desc: 'Bộ não thứ hai cho ghi chú và theo dõi dự án.' },
+          { name: 'Figma', desc: 'Cho design system và wireframe.' },
+        ],
+      },
+      {
+        category: 'Đời sống',
+        icon: Coffee,
+        items: [
+          { name: 'Aeropress', desc: 'Nhiên liệu cho các buổi code.' },
+          { name: 'Sony WH-1000XM5', desc: 'Chống ồn cho deep work.' },
+        ],
+      },
+    ],
+  },
+}[lang];
+
+const updatedDate = new Date().toLocaleDateString(dateLocales[lang], { month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <main class="min-h-screen py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <header class="mb-20 text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold font-mono tracking-tight mb-6">/uses</h1>
+        <p class="text-muted-foreground font-mono text-base uppercase tracking-widest max-w-xl mx-auto">
+          {copy.subtitle}
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        {copy.categories.map((category) => (
+          <div class="space-y-8">
+            <div class="flex items-center gap-3 border-b border-border pb-4">
+              <category.icon className="h-5 w-5 text-foreground" />
+              <h2 class="text-lg font-bold font-mono uppercase tracking-widest">{category.category}</h2>
+            </div>
+
+            <ul class="space-y-6">
+              {category.items.map((item) => (
+                <li class="group">
+                  <h3 class="font-bold text-foreground group-hover:text-primary transition-colors font-mono text-base mb-1">
+                    {item.name}
+                  </h3>
+                  <p class="text-base text-muted-foreground leading-relaxed">
+                    {item.desc}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-20 pt-12 border-t border-border text-center">
+        <p class="text-sm text-muted-foreground font-mono">
+          {copy.updated}: {updatedDate}
+        </p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

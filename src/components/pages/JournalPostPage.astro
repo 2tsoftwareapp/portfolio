@@ -1,0 +1,95 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft, Clock, Tag } from 'lucide-react';
+import { dateLocales, localizePath, type Locale } from '@/lib/i18n';
+import { getJournalTypeConfig } from '@/lib/journal-types';
+
+interface Props {
+  log: CollectionEntry<'journal'>;
+  lang?: Locale;
+  isFallback?: boolean;
+}
+
+const { log, lang = 'en', isFallback = false } = Astro.props;
+const { Content } = await render(log);
+
+const TYPE_CONFIG = getJournalTypeConfig(lang);
+const config = TYPE_CONFIG[log.data.type];
+const Icon = config.icon;
+
+const copy = {
+  en: { back: 'BACK_TO_LOGBOOK', endOfLog: 'END_OF_LOG', fallbackNotice: '' },
+  vi: {
+    back: 'VỀ_NHẬT_KÝ',
+    endOfLog: 'HẾT_GHI_CHÚ',
+    fallbackNotice: 'Ghi chú này chưa có bản dịch tiếng Việt — hiển thị bản tiếng Anh.',
+  },
+}[lang];
+---
+
+<BaseLayout title={log.data.title} description={log.data.summary} lang={lang}>
+	<main class="min-h-screen py-24 px-4 sm:px-6 lg:px-8 relative">
+		<div class="max-w-3xl mx-auto">
+			{/* Back Button */}
+			<a
+				href={localizePath('/journal/', lang)}
+				class="inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-primary transition-colors mb-12 group"
+			>
+				<ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+				{copy.back}
+			</a>
+
+			{/* Header */}
+			<header class="mb-12">
+				<div class={`inline-flex items-center gap-2 px-3 py-1 rounded-full mb-6 text-xs font-mono uppercase tracking-widest border ${config.bg} ${config.color} ${config.border}`}>
+					<Icon className="w-3.5 h-3.5" />
+					{config.label}
+				</div>
+
+				<h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-foreground tracking-tight leading-tight">
+					{log.data.title}
+				</h1>
+
+				<div class="flex flex-wrap items-center gap-6 text-sm font-mono text-muted-foreground">
+					<div class="flex items-center gap-2">
+						<Clock className="w-4 h-4" />
+						{new Date(log.data.date).toLocaleDateString(dateLocales[lang], {
+							year: 'numeric',
+							month: 'long',
+							day: 'numeric'
+						})}
+					</div>
+					{log.data.tags && log.data.tags.length > 0 && (
+						<div class="flex items-center gap-2">
+							<Tag className="w-4 h-4" />
+							<div class="flex flex-wrap gap-2">
+								{log.data.tags.map(tag => (
+									<span class="hover:text-primary transition-colors cursor-default">#{tag}</span>
+								))}
+							</div>
+						</div>
+					)}
+				</div>
+			</header>
+
+			{isFallback && copy.fallbackNotice && (
+				<div class="mb-8 border border-border bg-muted/30 px-4 py-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+					// {copy.fallbackNotice}
+				</div>
+			)}
+
+			{/* Content */}
+			<div class="prose prose-invert prose-headings:font-mono prose-headings:font-bold prose-p:text-muted-foreground prose-p:leading-relaxed max-w-none border-t border-border/40 pt-12">
+				<Content />
+			</div>
+
+			{/* Footer Meta */}
+			<footer class="mt-24 pt-8 border-t border-border/40 text-center">
+				<p class="text-xs font-mono text-muted-foreground uppercase tracking-[0.2em]">
+					{copy.endOfLog} // {log.data.type}
+				</p>
+			</footer>
+		</div>
+	</main>
+</BaseLayout>

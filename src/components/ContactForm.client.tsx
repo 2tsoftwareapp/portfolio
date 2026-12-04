@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -8,29 +8,102 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, User, MessageSquare, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { uiStrings } from '@/lib/config';
 
-// Zod validation schema
-const contactFormSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.email('Invalid email address'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-});
+type FormLocale = 'en' | 'vi';
 
-type ContactFormData = z.infer<typeof contactFormSchema>;
+const formCopy: Record<FormLocale, {
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitButton: string;
+  submittingButton: string;
+  success: string;
+  error: string;
+  rateLimited: (seconds: number) => string;
+  validation: { name: string; email: string; message: string };
+}> = {
+  en: {
+    ...uiStrings.contact.form,
+    success: uiStrings.contact.messages.success,
+    error: uiStrings.contact.messages.error,
+    rateLimited: (seconds) => `Please wait ${seconds} seconds before sending another message.`,
+    validation: {
+      name: 'Name must be at least 2 characters',
+      email: 'Invalid email address',
+      message: 'Message must be at least 10 characters',
+    },
+  },
+  vi: {
+    nameLabel: '01 // Tên của bạn',
+    namePlaceholder: 'NHẬP_TÊN',
+    emailLabel: '02 // Email',
+    emailPlaceholder: 'NHẬP_EMAIL',
+    messageLabel: '03 // Việc cần làm',
+    messagePlaceholder: 'MÔ_TẢ_NHANH_VIỆC_CẦN_LÀM...',
+    submitButton: 'GỬI_YÊU_CẦU',
+    submittingButton: 'ĐANG_GỬI...',
+    success: 'Đã nhận yêu cầu. Mình sẽ trả lời kèm báo giá và thời gian cụ thể.',
+    error: 'Gửi không thành công. Vui lòng thử lại.',
+    rateLimited: (seconds) => `Vui lòng đợi ${seconds} giây trước khi gửi tin nhắn tiếp theo.`,
+    validation: {
+      name: 'Tên cần ít nhất 2 ký tự',
+      email: 'Email không hợp lệ',
+      message: 'Tin nhắn cần ít nhất 10 ký tự',
+    },
+  },
+};
 
-export function ContactFormClient() {
+const buildContactFormSchema = (locale: FormLocale) =>
+  z.object({
+    name: z.string().min(2, formCopy[locale].validation.name),
+    email: z.email(formCopy[locale].validation.email),
+    message: z.string().min(10, formCopy[locale].validation.message),
+  });
+
+type ContactFormData = z.infer<ReturnType<typeof buildContactFormSchema>>;
+
+interface ContactFormClientProps {
+  locale?: FormLocale;
+}
+
+export function ContactFormClient({ locale = 'en' }: ContactFormClientProps) {
+  const copy = formCopy[locale];
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+
+  const schema = useMemo(() => buildContactFormSchema(locale), [locale]);
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
+    getValues,
   } = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
+    resolver: zodResolver(schema),
     mode: 'onBlur',
   });
+
+  // Prefill the message from ?goi=<package name> (used by service package CTAs).
+  useEffect(() => {
+    const prefill = () => {
+      const params = new URLSearchParams(window.location.search);
+      const pkg = params.get('goi') ?? params.get('pkg');
+      if (pkg && !getValues('message')) {
+        const text = locale === 'vi'
+          ? `Mình muốn hỏi về gói: ${pkg}.\n\n`
+          : `I'd like to ask about the package: ${pkg}.\n\n`;
+        setValue('message', text, { shouldValidate: false });
+      }
+    };
+    prefill();
+    document.addEventListener('astro:page-load', prefill);
+    return () => document.removeEventListener('astro:page-load', prefill);
+  }, [locale, setValue, getValues]);
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
@@ -46,7 +119,7 @@ export function ContactFormClient() {
       if (timeSinceLastSubmission < RATE_LIMIT_DURATION) {
         const remainingSeconds = Math.ceil((RATE_LIMIT_DURATION - timeSinceLastSubmission) / 1000);
         setSubmitStatus('error');
-        setErrorMessage(`Please wait ${remainingSeconds} seconds before sending another message.`);
+        setErrorMessage(copy.rateLimited(remainingSeconds));
         setIsSubmitting(false);
         return;
       }
@@ -107,7 +180,7 @@ export function ContactFormClient() {
       {/* Name Field */}
       <div className="space-y-2">
         <label htmlFor="name" className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground font-mono">
-          {uiStrings.contact.form.nameLabel}
+          {copy.nameLabel}
         </label>
         <div className="relative group">
           <User aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -117,7 +190,7 @@ export function ContactFormClient() {
             autoComplete="name"
             {...register('name')}
             className="w-full pl-12 pr-4 py-4 bg-card border border-border rounded-none focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-colors font-mono text-sm"
-            placeholder={uiStrings.contact.form.namePlaceholder}
+            placeholder={copy.namePlaceholder}
             data-testid="contact-name-input"
           />
         </div>
@@ -135,7 +208,7 @@ export function ContactFormClient() {
       {/* Email Field */}
       <div className="space-y-2">
         <label htmlFor="email" className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground font-mono">
-          {uiStrings.contact.form.emailLabel}
+          {copy.emailLabel}
         </label>
         <div className="relative group">
           <Mail aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -145,7 +218,7 @@ export function ContactFormClient() {
             autoComplete="email"
             {...register('email')}
             className="w-full pl-12 pr-4 py-4 bg-card border border-border rounded-none focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-colors font-mono text-sm"
-            placeholder={uiStrings.contact.form.emailPlaceholder}
+            placeholder={copy.emailPlaceholder}
             data-testid="contact-email-input"
           />
         </div>
@@ -163,7 +236,7 @@ export function ContactFormClient() {
       {/* Message Field */}
       <div className="space-y-2">
         <label htmlFor="message" className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground font-mono">
-          {uiStrings.contact.form.messageLabel}
+          {copy.messageLabel}
         </label>
         <div className="relative group">
           <MessageSquare aria-hidden="true" className="absolute left-4 top-5 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -172,7 +245,7 @@ export function ContactFormClient() {
             {...register('message')}
             rows={6}
             className="w-full pl-12 pr-4 py-4 bg-card border border-border rounded-none focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-colors resize-none font-mono text-sm"
-            placeholder={uiStrings.contact.form.messagePlaceholder}
+            placeholder={copy.messagePlaceholder}
             data-testid="contact-message-input"
           />
         </div>
@@ -197,12 +270,12 @@ export function ContactFormClient() {
         {isSubmitting ? (
           <>
             <div className="h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
-            {uiStrings.contact.form.submittingButton}
+            {copy.submittingButton}
           </>
         ) : (
           <>
             <Send aria-hidden="true" className="h-4 w-4" />
-            {uiStrings.contact.form.submitButton}
+            {copy.submitButton}
           </>
         )}
       </button>
@@ -223,7 +296,7 @@ export function ContactFormClient() {
                 <CheckCircle aria-hidden="true" className="h-5 w-5 flex-shrink-0" />
               </div>
               <p className="font-mono text-xs sm:text-sm">
-                {uiStrings.contact.messages.success}
+                {copy.success}
               </p>
             </motion.div>
           ) : submitStatus === 'error' ? (
@@ -239,7 +312,7 @@ export function ContactFormClient() {
                 <AlertCircle aria-hidden="true" className="h-5 w-5 flex-shrink-0" />
               </div>
               <p className="font-mono text-xs sm:text-sm">
-                {errorMessage || uiStrings.contact.messages.error}
+                {errorMessage || copy.error}
               </p>
             </motion.div>
           ) : null}

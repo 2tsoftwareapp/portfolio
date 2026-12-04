@@ -6,7 +6,8 @@ import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { ExternalLink, Github, GitBranch, RefreshCw, Star, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { personalInfo } from '@/lib/config';
+import { configFor } from '@/lib/config-i18n';
+import type { Locale } from '@/lib/i18n';
 
 interface GitHubStats {
   totalRepos: number;
@@ -33,7 +34,8 @@ interface GitHubRepo {
   stargazers_count: number;
 }
 
-export function GitHubStatsClient() {
+export function GitHubStatsClient({ lang = 'en' }: { lang?: Locale }) {
+  const { personalInfo } = configFor(lang);
   const { ref: sectionRef, isIntersecting: isInView } = useIntersectionObserver<HTMLElement>({
     threshold: 0.1,
     freezeOnceVisible: true,

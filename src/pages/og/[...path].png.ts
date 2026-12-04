@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { getLangFromId, stripLangFromId } from '@/lib/i18n';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import satori from 'satori';
@@ -15,16 +16,16 @@ const fontDataPromise = readFile(
 );
 
 export async function getStaticPaths() {
-  const blogPosts = await getCollection('blog', ({ data }) => data.published === true);
-  const journalPosts = await getCollection('journal');
+  const blogPosts = await getCollection('blog', ({ data, id }) => data.published === true && getLangFromId(id) === 'en');
+  const journalPosts = await getCollection('journal', ({ id }) => getLangFromId(id) === 'en');
 
   const paths = [
     ...blogPosts.map((post) => ({
-      params: { path: `blog/${post.id}` },
+      params: { path: `blog/${stripLangFromId(post.id)}` },
       props: { title: post.data.title, description: post.data.description, type: 'BLOG_POST' },
     })),
     ...journalPosts.map((post) => ({
-      params: { path: `journal/${post.id}` },
+      params: { path: `journal/${stripLangFromId(post.id)}` },
       props: { title: post.data.title, description: post.data.summary || '', type: 'ENGINEERING_LOG' },
     })),
   ];

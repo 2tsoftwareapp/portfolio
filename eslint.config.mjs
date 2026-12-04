@@ -9,6 +9,7 @@ export default defineConfig(
     ignores: [
       'dist/**',
       '.astro/**',
+      '.gitnexus/**',
       'node_modules/**',
       'public/**',
       '**/*.astro',

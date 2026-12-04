@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BookOpen, Target, Zap, Calendar } from 'lucide-react';
+import { dateLocales, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  en: {
+    title: "Now | What I'm Focused On",
+    description: "A snapshot of what I'm working on, learning, and interested in right now.",
+    updated: 'Updated',
+    leadPre: 'This is a "now" page. It differs from an "about" page because it focuses on what\'s happening',
+    leadEm: 'currently',
+    leadPost: 'rather than a history of what happened in the past.',
+    inspiredPre: 'Inspired by the',
+    inspiredPost: 'movement.',
+    areas: [
+      { icon: Calendar, title: 'Building Lunar App', description: 'This is a personal productivity and event management app build by Flutter app and Python backend that helps users organize their schedule, create memos, take notes, and manage their profile. The app features calendar integration, event tracking, and authentication for personalized experiences.' },
+      { icon: Target, title: 'Leaning AWS and Associate SAA-C03', description: 'Deep diving into AWS services, self host all my idea project to cloud with best practice and preparing for the AWS Certified Solutions Architect - Associate (SAA-C03) certification exam.' },
+      { icon: BookOpen, title: 'Reading', description: 'Currently reading "Designing Data-Intensive Applications" by Martin Kleppmann (again). It never gets old.' },
+      { icon: Zap, title: 'Rust & Performance', description: 'Learning Rust to rewrite critical Node.js tooling. Obsessed with Wasm and edge computing patterns.' },
+    ],
+  },
+  vi: {
+    title: 'Now | Đang tập trung vào',
+    description: 'Bức tranh nhanh về những gì mình đang làm, đang học và quan tâm hiện tại.',
+    updated: 'Cập nhật',
+    leadPre: 'Đây là trang "now". Khác với trang "about", nó tập trung vào những gì đang diễn ra',
+    leadEm: 'hiện tại',
+    leadPost: 'thay vì lịch sử những việc đã qua.',
+    inspiredPre: 'Lấy cảm hứng từ phong trào',
+    inspiredPost: '.',
+    areas: [
+      { icon: Calendar, title: 'Đang làm Lunar App', description: 'Ứng dụng quản lý công việc và sự kiện cá nhân viết bằng Flutter và backend Python: quản lý lịch, memo, ghi chú và hồ sơ. Có đồng bộ lịch, theo dõi sự kiện và đăng nhập.' },
+      { icon: Target, title: 'Học AWS, chuẩn bị thi SAA-C03', description: 'Đào sâu các dịch vụ AWS, tự host các project lên cloud theo best practice và chuẩn bị cho kỳ thi AWS Certified Solutions Architect - Associate (SAA-C03).' },
+      { icon: BookOpen, title: 'Đọc sách', description: 'Đang đọc lại "Designing Data-Intensive Applications" của Martin Kleppmann. Cuốn này không bao giờ cũ.' },
+      { icon: Zap, title: 'Rust & Performance', description: 'Học Rust để viết lại các Node.js tooling quan trọng. Quan tâm đến Wasm và edge computing.' },
+    ],
+  },
+}[lang];
+
+const updatedDate = new Date().toLocaleDateString(dateLocales[lang], { month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <main class="min-h-screen py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      <header class="mb-16">
+        <h1 class="text-4xl sm:text-5xl font-bold font-mono tracking-tight mb-6">/now</h1>
+        <div class="flex items-center gap-3 text-base text-muted-foreground font-mono">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+          <span>{copy.updated} {updatedDate}</span>
+        </div>
+      </header>
+
+      <div class="space-y-12">
+        <div class="prose prose-lg dark:prose-invert max-w-none">
+          <p class="lead">
+            {copy.leadPre}{' '}
+            <em class="text-foreground not-italic font-bold">{copy.leadEm}</em>{' '}
+            {copy.leadPost}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {copy.areas.map((area) => (
+            <div class="bg-card/30 border border-border p-6 rounded-xl hover:border-foreground/20 transition-all duration-300">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="p-2 bg-secondary rounded-lg text-foreground">
+                  <area.icon className="h-5 w-5" />
+                </div>
+                <h2 class="text-lg font-bold font-mono">{area.title}</h2>
+              </div>
+              <p class="text-base text-muted-foreground leading-relaxed">
+                {area.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="bg-secondary/10 border border-border p-8 rounded-xl mt-12 text-center">
+          <p class="text-base text-muted-foreground font-mono mb-4">
+            {copy.inspiredPre} <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" class="text-foreground underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-foreground">nownownow</a> {copy.inspiredPost}
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

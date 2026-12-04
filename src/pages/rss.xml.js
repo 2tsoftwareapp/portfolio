@@ -1,10 +1,11 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { seo } from '../lib/config';
+import { getLangFromId, stripLangFromId } from '../lib/i18n';
 
 export async function GET(context) {
-  const posts = await getCollection('blog', ({ data }) => {
-    return data.published === true;
+  const posts = await getCollection('blog', ({ data, id }) => {
+    return data.published === true && getLangFromId(id) === 'en';
   });
 
   return rss({
@@ -15,7 +16,7 @@ export async function GET(context) {
       title: post.data.title,
       pubDate: post.data.date,
       description: post.data.description,
-      link: `/blog/${post.id}/`,
+      link: `/blog/${stripLangFromId(post.id)}/`,
     })),
     customData: `<language>en-us</language>`,
   });

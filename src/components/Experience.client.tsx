@@ -4,13 +4,18 @@ import { motion, type Variants } from 'framer-motion';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { Calendar, Building } from 'lucide-react';
-import { workExperience, uiStrings, type Experience } from '@/lib/config';
+import { type Experience } from '@/lib/config';
+import { configFor } from '@/lib/config-i18n';
+import type { Locale } from '@/lib/i18n';
 
 interface ExperienceProps {
     experiences?: Experience[];
+    lang?: Locale;
 }
 
-export function ExperienceClient({ experiences = workExperience }: ExperienceProps) {
+export function ExperienceClient({ experiences, lang = 'en' }: ExperienceProps) {
+    const { workExperience, uiStrings } = configFor(lang);
+    experiences = experiences ?? workExperience;
     const { ref: sectionRef, isIntersecting: isInView } = useIntersectionObserver<HTMLElement>({
         threshold: 0.1,
         freezeOnceVisible: true,
