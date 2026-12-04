@@ -143,7 +143,7 @@ const alternateUrls = {
 		<!-- Resource hints -->
 	</head>
 	<body class="bg-background text-foreground antialiased min-h-screen flex flex-col">
-		<ReadingProgress client:load />
+		<ReadingProgress client:only="react" />
 		<GridBackground />
 		<Navigation client:load transition:persist lang={lang} />
 		<main class="flex-1">
