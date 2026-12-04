@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/space-grotesk';
 
 @theme {
   --color-background: hsl(var(--background));
@@ -80,7 +83,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Variable', system-ui, sans-serif;
 }
 
 body {
@@ -102,12 +105,12 @@ body {
 
 /* === Typography === */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   letter-spacing: -0.04em;
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'JetBrains Mono Variable', monospace !important;
   letter-spacing: -0.02em;
 }
 
@@ -125,14 +128,14 @@ article pre {
 .prose pre code,
 article pre code {
   @apply block p-4 text-sm leading-relaxed;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'JetBrains Mono Variable', monospace !important;
 }
 
 /* Inline code */
 .prose code:not(pre code),
 article code:not(pre code) {
   @apply rounded bg-muted px-1.5 py-0.5 text-sm font-medium text-foreground;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'JetBrains Mono Variable', monospace !important;
 }
 
 /* === Prose Refinement === */
@@ -175,7 +178,7 @@ article code:not(pre code) {
 
 .blog-title {
   @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'JetBrains Mono Variable', monospace !important;
   color: hsl(var(--foreground));
 }
 
@@ -225,4 +228,17 @@ article code:not(pre code) {
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
