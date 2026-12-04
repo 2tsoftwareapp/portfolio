@@ -2,11 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, Target, Zap, BarChart3, Milestone, Infinity as InfinityIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
+import { dateLocales, type Locale } from '@/lib/i18n';
+import { getJournalTypeConfig } from '@/lib/journal-types';
 
 interface Log {
+  href: string;
   slug: string;
   title: string;
   date: string;
@@ -17,25 +19,21 @@ interface Log {
 
 interface JournalContentProps {
   initialLogs: Log[];
+  lang?: Locale;
 }
 
-const TYPE_CONFIG = {
-  day: { icon: Clock, color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20', label: 'Daily' },
-  week: { icon: Target, color: 'text-emerald-500', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', label: 'Weekly' },
-  month: { icon: Zap, color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20', label: 'Monthly' },
-  quarter: { icon: BarChart3, color: 'text-orange-500', bg: 'bg-orange-500/10', border: 'border-orange-500/20', label: 'Quarterly' },
-  year: { icon: Milestone, color: 'text-pink-500', bg: 'bg-pink-500/10', border: 'border-pink-500/20', label: 'Yearly' },
-  cycle: { icon: InfinityIcon, color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20', label: '5-Year Cycle' },
-};
-
-export function JournalContent({ initialLogs }: JournalContentProps) {
+export function JournalContent({ initialLogs, lang = 'en' }: JournalContentProps) {
+  const TYPE_CONFIG = getJournalTypeConfig(lang);
+  const dateLocale = dateLocales[lang];
+  const allLogsLabel = lang === 'vi' ? 'Tất cả' : 'All Logs';
+  const emptyLabel = lang === 'vi' ? 'KHÔNG_CÓ_GHI_CHÚ_CHO_BỘ_LỌC_NÀY' : 'NO_LOGS_FOUND_FOR_THIS_FILTER';
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'timeline'>('timeline');
 
   const availableTypes = useMemo(() => {
     const presentTypes = new Set(initialLogs.map((log) => log.type));
     return Object.entries(TYPE_CONFIG).filter(([key]) => presentTypes.has(key as Log['type']));
-  }, [initialLogs]);
+  }, [initialLogs, TYPE_CONFIG]);
 
   const effectiveFilter = useMemo(() => {
     if (activeFilter === 'all') return 'all';
@@ -50,13 +48,13 @@ export function JournalContent({ initialLogs }: JournalContentProps) {
 
   const filterOptions = useMemo(
     () => [
-      { id: 'all', label: 'All Logs' },
+      { id: 'all', label: allLogsLabel },
       ...availableTypes.map(([key, config]) => ({
         id: key,
         label: config.label,
       })),
     ],
-    [availableTypes]
+    [availableTypes, allLogsLabel]
   );
 
   return (
@@ -119,7 +117,7 @@ export function JournalContent({ initialLogs }: JournalContentProps) {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                 >
-                  <a href={`/journal/${log.slug}/`} className="block h-full">
+                  <a href={log.href} className="block h-full">
                     <Card className={cn(
                       "group relative h-full p-6 bg-muted/30 border-border/40 hover:bg-muted/50 hover:border-border/80 transition-all duration-500 overflow-hidden cursor-pointer",
                       log.type !== 'day' && "md:col-span-2 lg:col-span-1 ring-1 ring-border/50 shadow-xl"
@@ -136,7 +134,7 @@ export function JournalContent({ initialLogs }: JournalContentProps) {
                       <div className="space-y-4">
                         <div className="flex flex-col gap-1">
                           <span className="text-[10px] font-mono text-muted-foreground">
-                            {new Date(log.date).toLocaleDateString('en-US', {
+                            {new Date(log.date).toLocaleDateString(dateLocale, {
                               year: 'numeric',
                               month: 'short',
                               day: 'numeric'
@@ -210,7 +208,7 @@ export function JournalContent({ initialLogs }: JournalContentProps) {
                       "hidden md:block w-full md:w-[45%] text-sm font-mono text-muted-foreground uppercase tracking-widest",
                       isEven ? "text-left pl-8" : "text-right pr-8"
                     )}>
-                      {new Date(log.date).toLocaleDateString('en-US', {
+                      {new Date(log.date).toLocaleDateString(dateLocale, {
                         year: 'numeric',
                         month: 'short',
                         day: 'numeric'
@@ -219,10 +217,10 @@ export function JournalContent({ initialLogs }: JournalContentProps) {
 
                     {/* Content Card */}
                     <div className="w-full md:w-[45%]">
-                      <a href={`/journal/${log.slug}/`}>
+                      <a href={log.href}>
                         <Card className="group p-6 bg-muted/20 border-border/40 hover:border-primary/50 transition-all duration-300">
                           <div className="md:hidden text-[10px] font-mono text-primary mb-2">
-                            {new Date(log.date).toLocaleDateString('en-US', {
+                            {new Date(log.date).toLocaleDateString(dateLocale, {
                               year: 'numeric',
                               month: 'short',
                               day: 'numeric'
@@ -269,7 +267,7 @@ export function JournalContent({ initialLogs }: JournalContentProps) {
 
       {filteredLogs.length === 0 && (
         <div className="text-center py-20 border border-dashed border-border rounded-2xl bg-muted/5">
-          <p className="text-muted-foreground font-mono">NO_LOGS_FOUND_FOR_THIS_FILTER</p>
+          <p className="text-muted-foreground font-mono">{emptyLabel}</p>
         </div>
       )}
     </div>

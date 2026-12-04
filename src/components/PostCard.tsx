@@ -1,15 +1,17 @@
 import { formatDate } from '@/lib/utils';
 import { Calendar, ArrowUpRight } from 'lucide-react';
 import type { BlogPostMetadata } from '@/types';
+import { dateLocales, localizePath, type Locale } from '@/lib/i18n';
 
 interface PostCardProps {
   post: BlogPostMetadata;
+  lang?: Locale;
 }
 
-export function PostCard({ post }: PostCardProps) {
+export function PostCard({ post, lang = 'en' }: PostCardProps) {
   return (
     <a
-      href={`/blog/${post.id}/`}
+      href={localizePath(`/blog/${post.id}/`, lang)}
       className="group block relative overflow-hidden rounded-xl border border-border bg-card/50 transition-all duration-300 hover:border-foreground/20 hover:-translate-y-1"
       data-testid={`post-card-${post.id}`}
     >
@@ -64,7 +66,7 @@ export function PostCard({ post }: PostCardProps) {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric',
-              })}
+              }, dateLocales[lang])}
             </time>
           </div>
 

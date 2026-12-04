@@ -1,0 +1,30 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+export const prerender = true;
+import JournalIndexPage from "@/components/pages/JournalIndexPage.astro";
+import { getLangFromId, localizePath, stripLangFromId } from "@/lib/i18n";
+
+const logs = await getCollection("journal");
+
+// Prefer vi translations, fall back to the en originals.
+const bySlug = new Map<string, CollectionEntry<'journal'>>();
+for (const log of logs) {
+	const slug = stripLangFromId(log.id);
+	const existing = bySlug.get(slug);
+	if (!existing || getLangFromId(log.id) === 'vi') bySlug.set(slug, log);
+}
+
+const sortedLogs = [...bySlug.values()].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const mappedLogs = sortedLogs.map(log => ({
+	href: localizePath(`/journal/${stripLangFromId(log.id)}/`, 'vi'),
+	slug: stripLangFromId(log.id),
+	title: log.data.title,
+	date: log.data.date.toISOString(),
+	type: log.data.type,
+	summary: log.data.summary,
+	tags: log.data.tags,
+}));
+---
+
+<JournalIndexPage lang="vi" logs={mappedLogs} />

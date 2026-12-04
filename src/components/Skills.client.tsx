@@ -3,11 +3,13 @@
 import { motion, type Variants } from 'framer-motion';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
-import { skillsConfig, uiStrings } from '@/lib/config';
+import { configFor } from '@/lib/config-i18n';
+import type { Locale } from '@/lib/i18n';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
-export function SkillsClient() {
+export function SkillsClient({ lang = 'en' }: { lang?: Locale }) {
+  const { skillsConfig, uiStrings } = configFor(lang);
   const { ref: sectionRef, isIntersecting: isInView } = useIntersectionObserver<HTMLElement>({
     threshold: 0.1,
     freezeOnceVisible: true

@@ -1,0 +1,484 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ContactFormClient } from '@/components/ContactForm.client';
+import { personalInfo } from '@/lib/config';
+import { Check, ArrowRight, LayoutTemplate, Wrench, Rocket, Github, Mail, ExternalLink } from 'lucide-react';
+import { localizePath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'Fixed-price landing pages & website fixes — Dao Quang Truong',
+    description: 'Fixed-price landing pages, Next.js/React/NestJS bug fixes, and small MVPs, quoted in writing before work starts. Freelance, Hanoi-based, remote.',
+    aria: 'Freelance web development services',
+    heroLabel: '// Freelance work · Hanoi, remote-friendly',
+    heroTitleA: 'Landing pages, website fixes and small MVPs — ',
+    heroTitleEm: 'fixed price',
+    heroTitleB: ', quoted upfront.',
+    heroDesc: "I'm a full-stack engineer with 6+ years across web, mobile, and desktop. I build on Next.js, NestJS, React and Flutter using a ready-made starter (auth, admin panel, API, Docker deploy) so every project doesn't start from zero.",
+    ctaPrimary: 'Send request, get a quote',
+    ctaSecondary: 'See packages & pricing',
+    highlights: [
+      { value: '6+ years', label: 'full-stack: web, mobile, desktop' },
+      { value: 'Fixed price', label: 'scope and price agreed in writing before work' },
+      { value: '2–3 days', label: 'typical turnaround for a landing page' },
+      { value: 'Source included', label: 'you receive the full codebase' },
+    ],
+    sections: {
+      packages: '[01 // PACKAGES & PRICING]',
+      process: '[02 // PROCESS]',
+      whyFast: '[03 // WHY FAST]',
+      faq: '[04 // FAQ]',
+      contact: '[05 // CONTACT]',
+    },
+    packagesTitle: 'Service packages',
+    packagesNote: 'Prices below are indicative ranges (VND). After reviewing your request, I send back one fixed price for that exact scope — no surprises unless you change the requirements.',
+    packages: [
+      {
+        id: 'landing-page',
+        name: 'Landing page / one-page site',
+        price: '500,000 – 1,500,000 ₫',
+        duration: 'Delivered in about 2–3 days',
+        audience: 'For individuals, cafés, studios, or new product launches that need a beautiful, fast, mobile-friendly page.',
+        features: [
+          'Responsive design, speed-optimized',
+          'Contact form or call/message buttons',
+          'SEO tags and social share images',
+          'Guidance to deploy on free hosting or your VPS',
+        ],
+      },
+      {
+        id: 'fix',
+        name: 'Website bug fixes',
+        price: '300,000 – 800,000 ₫ / bug',
+        duration: 'Delivered in about 1–2 days',
+        audience: 'Next.js, React or NestJS APIs that are misbehaving, slow, or broken after an upgrade.',
+        features: [
+          'Root-cause diagnosis and fix',
+          'Clear write-up of what changed and why',
+          'Verification steps after the fix',
+          'Quote after reviewing the bug and code',
+        ],
+      },
+      {
+        id: 'mvp',
+        name: 'Small MVP: auth, admin, API',
+        price: '3,000,000 – 8,000,000 ₫',
+        duration: 'About 1–2 weeks',
+        audience: 'Need a working product to test the market: user accounts, an admin panel, and an API.',
+        features: [
+          'Built on the super-template starter',
+          'Web, admin panel, and API share one backend',
+          'Optional Flutter app if needed',
+          'Docker deployment to your server',
+        ],
+      },
+    ],
+    askPackage: 'Ask about this package',
+    processTitle: 'How it works',
+    stepLabel: 'STEP',
+    processSteps: [
+      { title: 'You send the request', description: 'A short description of the work, plus a reference page or repo link if you have one.' },
+      { title: 'Fixed-price quote', description: 'Scope, timeline, and price locked in a single message we both agree on.' },
+      { title: 'Build & update', description: 'You see a working build early and give feedback within the agreed scope.' },
+      { title: 'Handover', description: 'You get the source code, deployment guide, and support for bugs I introduced.' },
+    ],
+    whyFastTitle: 'Why delivery is fast',
+    whyFastLeadPre: '',
+    whyFastLeadPost: ' is my open-source project — see the',
+    docsLabel: 'documentation',
+    templatePoints: [
+      'Accounts included: signup, login, refresh tokens, forgot/reset password via email, profile page.',
+      'Four surfaces, one API: public web, admin panel, Flutter app, and a shared NestJS API.',
+      'Deploy-ready: per-part Dockerfiles, docker compose with auto-migrations, health checks, JSON logs.',
+    ],
+    faqTitle: 'Frequently asked questions',
+    faqs: [
+      { question: 'Can the price change after we start?', answer: 'The price is locked to the agreed scope. If you add work outside the scope, I quote the addition separately before doing it.' },
+      { question: 'What do I receive at handover?', answer: 'The full source code, plus run and deploy instructions. The super-template starter is open source under MIT.' },
+      { question: "I don't have a domain or hosting yet?", answer: 'For landing pages, I guide you through deploying to free static hosting or a VPS you already have. Details are included in the quote.' },
+      { question: 'Do you take work outside these packages?', answer: "Possibly. Describe what you need — if it's a fit I'll quote it separately, if not I'll tell you straight." },
+    ],
+    contactTitle: 'Send a request, get a fixed quote',
+    contactDesc: 'Just a few lines: what you want built, any reference pages, and your deadline. I reply with a concrete price and timeline.',
+    otherChannels: '// Other channels',
+  },
+  vi: {
+    title: 'Dịch vụ làm landing page & sửa lỗi web giá cố định — Đào Quang Trường',
+    description: 'Nhận làm landing page, sửa lỗi website Next.js/React/NestJS và MVP nhỏ với giá cố định, báo trước bằng văn bản. Freelance, Hà Nội, làm việc từ xa.',
+    aria: 'Dịch vụ làm web freelance',
+    heroLabel: '// Nhận việc freelance · Hà Nội, làm việc từ xa',
+    heroTitleA: 'Landing page, sửa lỗi web và MVP nhỏ — ',
+    heroTitleEm: 'giá cố định',
+    heroTitleB: ', báo trước khi làm.',
+    heroDesc: 'Mình là kỹ sư full-stack với hơn 6 năm làm web, mobile và desktop. Mình làm bằng Next.js, NestJS, React và Flutter trên một bộ khung đã dựng sẵn (đăng nhập, trang quản trị, API, deploy bằng Docker) nên không phải bắt đầu từ con số 0 cho mỗi dự án.',
+    ctaPrimary: 'Gửi yêu cầu, nhận báo giá',
+    ctaSecondary: 'Xem gói và giá',
+    highlights: [
+      { value: '6+ năm', label: 'làm full-stack: web, mobile, desktop' },
+      { value: 'Giá cố định', label: 'chốt phạm vi và giá bằng văn bản trước khi làm' },
+      { value: '2–3 ngày', label: 'thời gian giao tham khảo cho landing page' },
+      { value: 'Mã nguồn bàn giao', label: 'bạn nhận toàn bộ code của sản phẩm' },
+    ],
+    sections: {
+      packages: '[01 // GÓI & GIÁ]',
+      process: '[02 // QUY TRÌNH]',
+      whyFast: '[03 // VÌ SAO NHANH]',
+      faq: '[04 // HỎI ĐÁP]',
+      contact: '[05 // LIÊN HỆ]',
+    },
+    packagesTitle: 'Gói dịch vụ',
+    packagesNote: 'Giá dưới đây là khoảng tham khảo (VND). Sau khi xem yêu cầu, mình gửi lại một mức giá cố định cho đúng phạm vi đó, không phát sinh nếu bạn không đổi yêu cầu.',
+    packages: [
+      {
+        id: 'landing-page',
+        name: 'Landing page / web giới thiệu 1 trang',
+        price: '500.000 – 1.500.000 ₫',
+        duration: 'Giao trong khoảng 2–3 ngày',
+        audience: 'Cho cá nhân, quán, studio, sản phẩm mới ra mắt cần một trang đẹp, tải nhanh, xem tốt trên điện thoại.',
+        features: [
+          'Thiết kế responsive, tối ưu tốc độ',
+          'Form liên hệ hoặc nút gọi/nhắn tin',
+          'Thẻ SEO và ảnh chia sẻ mạng xã hội',
+          'Hướng dẫn đưa lên hosting miễn phí hoặc VPS',
+        ],
+      },
+      {
+        id: 'fix',
+        name: 'Sửa lỗi website',
+        price: '300.000 – 800.000 ₫ / lỗi',
+        duration: 'Giao trong khoảng 1–2 ngày',
+        audience: 'Web Next.js, React hoặc API NestJS đang chạy sai, chậm hoặc bị lỗi sau khi nâng cấp.',
+        features: [
+          'Tìm nguyên nhân và sửa tận gốc',
+          'Ghi rõ đã đổi gì, vì sao',
+          'Có bước kiểm tra lại sau khi sửa',
+          'Báo giá sau khi xem lỗi và mã nguồn',
+        ],
+      },
+      {
+        id: 'mvp',
+        name: 'MVP nhỏ: đăng nhập, quản trị, API',
+        price: '3.000.000 – 8.000.000 ₫',
+        duration: 'Làm trong khoảng 1–2 tuần',
+        audience: 'Cần một sản phẩm chạy được để thử thị trường: có tài khoản người dùng, trang admin và API.',
+        features: [
+          'Dựng trên bộ khung super-template',
+          'Web, trang admin và API dùng chung dữ liệu',
+          'Có thể thêm app Flutter nếu cần',
+          'Docker để deploy lên server của bạn',
+        ],
+      },
+    ],
+    askPackage: 'Hỏi gói này',
+    processTitle: 'Làm việc thế nào',
+    stepLabel: 'BƯỚC',
+    processSteps: [
+      { title: 'Bạn gửi yêu cầu', description: 'Mô tả ngắn việc cần làm, kèm trang tham khảo hoặc link repo nếu có.' },
+      { title: 'Báo giá cố định', description: 'Chốt phạm vi, thời gian và giá trong một tin nhắn để hai bên cùng đồng ý.' },
+      { title: 'Làm và cập nhật', description: 'Bạn xem bản chạy thử sớm, góp ý trong phạm vi đã chốt.' },
+      { title: 'Bàn giao', description: 'Nhận mã nguồn, hướng dẫn triển khai và hỗ trợ lỗi phát sinh do mình làm.' },
+    ],
+    whyFastTitle: 'Vì sao giao nhanh',
+    whyFastLeadPre: '',
+    whyFastLeadPost: 'là dự án mã nguồn mở của mình — xem',
+    docsLabel: 'tài liệu',
+    templatePoints: [
+      'Tài khoản có sẵn: đăng ký, đăng nhập, refresh token, quên và đổi mật khẩu qua email, trang hồ sơ.',
+      'Bốn bề mặt, một API: web công khai, trang quản trị, app Flutter và API NestJS cùng dùng một API chung.',
+      'Sẵn sàng triển khai: Dockerfile theo từng phần, docker compose tự chạy migration, health check và log JSON.',
+    ],
+    faqTitle: 'Câu hỏi thường gặp',
+    faqs: [
+      { question: 'Giá có thay đổi sau khi bắt đầu không?', answer: 'Giá được chốt cho đúng phạm vi đã thống nhất. Nếu bạn thêm việc ngoài phạm vi, mình báo riêng phần thêm trước khi làm.' },
+      { question: 'Tôi nhận được những gì khi bàn giao?', answer: 'Toàn bộ mã nguồn của sản phẩm, hướng dẫn chạy và triển khai. Bộ khung super-template là mã nguồn mở theo giấy phép MIT.' },
+      { question: 'Tôi chưa có tên miền hoặc hosting thì sao?', answer: 'Với landing page, mình hướng dẫn đưa lên hosting tĩnh miễn phí hoặc VPS bạn có sẵn. Chi tiết sẽ nêu trong báo giá.' },
+      { question: 'Bạn có làm việc ngoài danh sách gói không?', answer: 'Có thể. Hãy mô tả việc cần làm, nếu hợp mình sẽ báo giá riêng, nếu không hợp mình sẽ nói thẳng.' },
+    ],
+    contactTitle: 'Gửi yêu cầu, nhận báo giá cố định',
+    contactDesc: 'Chỉ cần vài dòng: bạn muốn làm gì, có trang tham khảo nào không, và hạn chót mong muốn. Mình trả lời kèm mức giá và thời gian cụ thể.',
+    otherChannels: '// Kênh khác',
+  },
+}[lang];
+
+const pkgIcons = [LayoutTemplate, Wrench, Rocket];
+const stack = ['NestJS', 'Next.js', 'React', 'Flutter', 'PostgreSQL', 'TypeScript', 'Docker'];
+const pkgParam = lang === 'vi' ? 'goi' : 'pkg';
+const selfBase = localizePath('/services/', lang);
+---
+
+<BaseLayout
+  title={copy.title}
+  fullTitle={copy.title}
+  description={copy.description}
+  lang={lang}
+>
+  <main id="main-content" class="min-h-screen relative" aria-label={copy.aria}>
+    {/* Hero */}
+    <section class="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-6 flex items-center gap-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            {copy.heroLabel}
+          </span>
+          <div class="h-px flex-1 bg-border" aria-hidden="true"></div>
+        </div>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 max-w-4xl">
+          {copy.heroTitleA}<span class="text-primary">{copy.heroTitleEm}</span>{copy.heroTitleB}
+        </h1>
+        <p class="max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed mb-10">
+          {copy.heroDesc}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 mb-16">
+          <a
+            href="#lien-he"
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-bold font-mono text-xs uppercase tracking-widest hover:bg-primary/90 transition-colors"
+          >
+            {copy.ctaPrimary}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="#goi-dich-vu"
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border bg-card/50 font-bold font-mono text-xs uppercase tracking-widest text-foreground hover:border-primary/60 hover:text-primary transition-colors"
+          >
+            {copy.ctaSecondary}
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+          {copy.highlights.map((item) => (
+            <div class="bg-card p-6">
+              <p class="font-mono text-sm font-bold text-foreground mb-2">{item.value}</p>
+              <p class="text-sm text-muted-foreground leading-relaxed">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Packages */}
+    <section id="goi-dich-vu" aria-labelledby="goi-dich-vu-heading" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-border">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16">
+          <div class="mb-4 flex items-center gap-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              {copy.sections.packages}
+            </span>
+            <div class="h-px flex-1 bg-border" aria-hidden="true"></div>
+          </div>
+          <h2 id="goi-dich-vu-heading" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+            {copy.packagesTitle}
+          </h2>
+          <p class="max-w-3xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {copy.packagesNote}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {copy.packages.map((pkg, index) => {
+            const Icon = pkgIcons[index];
+            return (
+            <div class="bg-card border border-border rounded-none p-6 sm:p-8 flex flex-col hover:border-primary/60 transition-colors duration-200">
+              <div class="flex items-center justify-between mb-6">
+                <div class="p-2 border border-border bg-secondary text-primary">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  PKG.{String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">{pkg.name}</h3>
+              <p class="font-mono text-lg font-bold text-primary mb-1">{pkg.price}</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">{pkg.duration}</p>
+              <p class="text-sm text-muted-foreground leading-relaxed mb-6">{pkg.audience}</p>
+              <ul class="space-y-3 mb-8 flex-1">
+                {pkg.features.map((feature) => (
+                  <li class="flex items-start gap-2 text-sm text-muted-foreground">
+                    <Check className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`${selfBase}?${pkgParam}=${encodeURIComponent(pkg.name)}#lien-he`}
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border font-mono text-xs font-bold uppercase tracking-widest hover:border-primary/60 hover:text-primary transition-colors"
+              >
+                {copy.askPackage}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    {/* Process */}
+    <section id="quy-trinh" aria-labelledby="quy-trinh-heading" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-border">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16">
+          <div class="mb-4 flex items-center gap-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              {copy.sections.process}
+            </span>
+            <div class="h-px flex-1 bg-border" aria-hidden="true"></div>
+          </div>
+          <h2 id="quy-trinh-heading" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">
+            {copy.processTitle}
+          </h2>
+        </div>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {copy.processSteps.map((step, index) => (
+            <li class="bg-card border border-border rounded-none p-6">
+              <span class="font-mono text-xs font-bold text-primary tracking-widest">
+                {copy.stepLabel} {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="text-lg font-bold mt-3 mb-2">{step.title}</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {/* Why fast */}
+    <section id="vi-sao-nhanh" aria-labelledby="vi-sao-nhanh-heading" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-border">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16">
+          <div class="mb-4 flex items-center gap-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              {copy.sections.whyFast}
+            </span>
+            <div class="h-px flex-1 bg-border" aria-hidden="true"></div>
+          </div>
+          <h2 id="vi-sao-nhanh-heading" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+            {copy.whyFastTitle}
+          </h2>
+          <p class="max-w-3xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {copy.whyFastLeadPre}
+            <a
+              href="https://github.com/2tsoftwareapp/super-template"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-foreground font-medium underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary inline-flex items-center gap-1"
+            >
+              super-template
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            {' '}{copy.whyFastLeadPost}{' '}
+            <a
+              href="https://2tsoftwareapp.github.io/super-template/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-foreground font-medium underline underline-offset-4 decoration-muted-foreground/30 hover:decoration-primary"
+            >
+              {copy.docsLabel}
+            </a>
+            .
+          </p>
+        </div>
+        <div class="bg-card border border-border rounded-none p-6 sm:p-8">
+          <ul class="space-y-4 mb-8">
+            {copy.templatePoints.map((point) => (
+              <li class="flex items-start gap-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                <Check className="h-4 w-4 text-primary flex-shrink-0 mt-1" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            {stack.map((tech) => (
+              <span class="inline-flex items-center rounded-none px-2 py-1 text-xs font-mono font-medium border border-border bg-muted/50 text-muted-foreground">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* FAQ */}
+    <section id="hoi-dap" aria-labelledby="hoi-dap-heading" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-border">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16">
+          <div class="mb-4 flex items-center gap-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              {copy.sections.faq}
+            </span>
+            <div class="h-px flex-1 bg-border" aria-hidden="true"></div>
+          </div>
+          <h2 id="hoi-dap-heading" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">
+            {copy.faqTitle}
+          </h2>
+        </div>
+        <div class="max-w-3xl space-y-4">
+          {copy.faqs.map((faq) => (
+            <details class="group bg-card border border-border rounded-none">
+              <summary class="flex items-center justify-between gap-4 p-5 font-bold text-foreground list-none select-none">
+                <span>{faq.question}</span>
+                <span class="font-mono text-primary text-sm transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Contact */}
+    <section id="lien-he" aria-labelledby="lien-he-heading" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-border">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16">
+          <div class="mb-4 flex items-center gap-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              {copy.sections.contact}
+            </span>
+            <div class="h-px flex-1 bg-border" aria-hidden="true"></div>
+          </div>
+          <h2 id="lien-he-heading" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+            {copy.contactTitle}
+          </h2>
+          <p class="max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {copy.contactDesc}
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div class="lg:col-span-2">
+            <ContactFormClient locale={lang} client:visible />
+          </div>
+          <div class="space-y-6">
+            <div>
+              <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">
+                {copy.otherChannels}
+              </p>
+              <div class="space-y-3">
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  class="flex items-center gap-3 border border-border bg-card px-4 py-3 font-mono text-sm text-foreground hover:border-primary/60 hover:text-primary transition-colors"
+                >
+                  <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+                  {personalInfo.email}
+                </a>
+                <a
+                  href={`https://github.com/${personalInfo.githubUsername}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-3 border border-border bg-card px-4 py-3 font-mono text-sm text-foreground hover:border-primary/60 hover:text-primary transition-colors"
+                >
+                  <Github className="h-4 w-4 text-primary" aria-hidden="true" />
+                  github.com/{personalInfo.githubUsername}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

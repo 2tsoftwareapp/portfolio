@@ -1,0 +1,290 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { TableOfContents } from '@/components/TableOfContents';
+import { Calendar, Clock, ArrowLeft, User, Share2 } from 'lucide-react';
+import { formatDate } from '@/lib/utils';
+import Callout from '@/components/mdx/Callout.astro';
+import Mermaid from '@/components/mdx/Mermaid.astro';
+import { PostCard } from '@/components/PostCard';
+import { CANONICAL_SITE_URL, seo } from '@/lib/config';
+import { dateLocales, getLangFromId, localizePath, stripLangFromId, type Locale } from '@/lib/i18n';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  lang?: Locale;
+  /** true when no dedicated translation exists and we're rendering the default-locale copy */
+  isFallback?: boolean;
+}
+
+const { post, lang = 'en', isFallback = false } = Astro.props;
+
+const copy = {
+  en: {
+    backToBlog: 'Back to Blog',
+    viewAll: 'View all articles',
+    onThisPage: 'On this page',
+    tapToExpand: 'tap to expand',
+    minRead: 'min read',
+    share: 'Share:',
+    shareTwitter: 'Share on Twitter',
+    shareLinkedIn: 'Share on LinkedIn',
+    related: 'Related Articles',
+    fallbackNotice: '',
+  },
+  vi: {
+    backToBlog: 'Về trang Blog',
+    viewAll: 'Xem tất cả bài viết',
+    onThisPage: 'Trong trang này',
+    tapToExpand: 'bấm để mở',
+    minRead: 'phút đọc',
+    share: 'Chia sẻ:',
+    shareTwitter: 'Chia sẻ lên Twitter',
+    shareLinkedIn: 'Chia sẻ lên LinkedIn',
+    related: 'Bài viết liên quan',
+    fallbackNotice: 'Bài viết này chưa có bản dịch tiếng Việt — hiển thị bản tiếng Anh.',
+  },
+}[lang];
+
+const { Content, headings } = await render(post);
+
+// Calculate reading time
+const wordCount = post.body ? post.body.split(/\s+/).length : 0;
+const readingTime = Math.ceil(wordCount / 200) || 1;
+
+// Map headings for TOC
+const tocItems = headings.map(h => ({
+  id: h.slug,
+  text: h.text,
+  level: h.depth
+}));
+
+// Fetch related posts (same locale preferred, fall back to default-locale copies)
+const allEntries = await getCollection('blog', ({ data, id }) => {
+  return data.published === true && stripLangFromId(id) !== stripLangFromId(post.id);
+});
+
+const bySlug = new Map<string, CollectionEntry<'blog'>>();
+for (const entry of allEntries) {
+  const slug = stripLangFromId(entry.id);
+  const entryLang = getLangFromId(entry.id);
+  const existing = bySlug.get(slug);
+  if (!existing || (entryLang === lang && getLangFromId(existing.id) !== lang)) {
+    bySlug.set(slug, entry);
+  }
+}
+
+const relatedPosts = [...bySlug.values()]
+    .map(p => {
+        const commonTags = p.data.tags?.filter(tag => post.data.tags?.includes(tag)) || [];
+        return { post: p, score: commonTags.length };
+    })
+    .filter(p => p.score > 0)
+    .sort((a, b) => b.score - a.score || b.post.data.date.getTime() - a.post.data.date.getTime())
+    .slice(0, 3)
+    .map(p => ({
+        ...p.post.data,
+        id: stripLangFromId(p.post.id),
+        date: p.post.data.date.toISOString(), // PostCard expects string date
+    }));
+
+const shareUrl = new URL(Astro.url.pathname, Astro.site || CANONICAL_SITE_URL).toString();
+const shareTitle = post.data.title;
+const blogIndexHref = localizePath('/blog/', lang);
+---
+
+<BaseLayout
+	title={post.data.title}
+	description={post.data.description}
+	image={post.data.coverImage || seo.image}
+	article={true}
+	publishDate={post.data.date}
+	tags={post.data.tags}
+	lang={lang}
+>
+	<div class="min-h-screen">
+		<div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-24">
+			{/* Back Link */}
+			<div class="mb-8">
+				<a
+					href={blogIndexHref}
+					class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-200 group"
+				>
+					<ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
+					{copy.backToBlog}
+				</a>
+			</div>
+
+			<div class="lg:grid lg:grid-cols-12 lg:gap-12">
+				{/* Main Content Column */}
+				<main class="lg:col-span-8 min-w-0">
+					{/* Post Header */}
+					<header class="mb-12 border-b border-border/40 pb-12">
+						{/* Tags */}
+						{post.data.tags && post.data.tags.length > 0 && (
+							<div class="flex flex-wrap gap-2 mb-6">
+								{post.data.tags.map((tag: string) => (
+									<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+										{tag}
+									</span>
+								))}
+							</div>
+						)}
+
+						<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 text-foreground text-deep-shadow leading-tight">
+							{post.data.title}
+						</h1>
+
+						{post.data.description && (
+							<p class="text-xl text-muted-foreground mb-8 leading-relaxed">
+								{post.data.description}
+							</p>
+						)}
+
+						<div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
+							{post.data.author && (
+								<div class="flex items-center gap-2">
+									<div class="h-8 w-8 rounded-full bg-gradient-to-tr from-primary/20 to-secondary/20 flex items-center justify-center ring-1 ring-border">
+										<User className="h-4 w-4 text-primary" />
+									</div>
+									<span class="font-medium text-foreground">{post.data.author}</span>
+								</div>
+							)}
+							<div class="flex items-center gap-2">
+								<Calendar className="h-4 w-4" />
+								<time datetime={post.data.date.toISOString()}>
+									{formatDate(post.data.date, undefined, dateLocales[lang])}
+								</time>
+							</div>
+							<div class="flex items-center gap-2">
+								<Clock className="h-4 w-4" />
+								<span>{readingTime} {copy.minRead}</span>
+							</div>
+						</div>
+					</header>
+
+					{isFallback && copy.fallbackNotice && (
+						<div class="mb-8 border border-border bg-muted/30 px-4 py-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+							// {copy.fallbackNotice}
+						</div>
+					)}
+
+					{/* Mobile TOC - visible on mobile/tablet only */}
+					{tocItems.length > 0 && (
+					  <details class="lg:hidden mb-8 rounded-xl border border-border/40 bg-card/30 backdrop-blur-sm overflow-hidden">
+					    <summary class="flex items-center gap-2 p-4 cursor-pointer font-semibold text-foreground select-none text-sm">
+					      <span class="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0"></span>
+					      {copy.onThisPage}
+					      <span class="ml-auto text-xs text-muted-foreground font-normal">{copy.tapToExpand}</span>
+					    </summary>
+					    <div class="px-4 pb-4">
+					      <nav class="space-y-1">
+					        {tocItems.map((item: { id: string; text: string; level: number }) => (
+					          <a
+					            href={`#${item.id}`}
+					            class={`block text-sm text-muted-foreground hover:text-primary transition-colors py-1 ${item.level === 3 ? 'pl-4' : item.level === 4 ? 'pl-8' : ''}`}
+					          >
+					            {item.text}
+					          </a>
+					        ))}
+					      </nav>
+					    </div>
+					  </details>
+					)}
+
+					{/* Article Content */}
+					<article class="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-img:rounded-xl prose-img:shadow-lg">
+						<Content components={{ Callout, Mermaid }} />
+					</article>
+
+					{/* Post Footer */}
+					<footer class="mt-16 pt-8 border-t border-border">
+						<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+							<a
+								href={blogIndexHref}
+								class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 hover:bg-secondary text-secondary-foreground text-sm font-medium transition-all"
+							>
+								<ArrowLeft className="h-4 w-4" />
+								{copy.viewAll}
+							</a>
+
+							<div class="flex items-center gap-4">
+								<span class="text-sm font-medium text-muted-foreground flex items-center gap-2">
+									<Share2 className="h-4 w-4" />
+									{copy.share}
+								</span>
+								<div class="flex gap-2">
+									<a
+										href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="p-2 rounded-full bg-secondary/50 hover:bg-primary/10 hover:text-primary transition-all duration-200"
+										aria-label={copy.shareTwitter}
+									>
+										<Share2 className="h-4 w-4" />
+									</a>
+									<a
+										href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="p-2 rounded-full bg-secondary/50 hover:bg-primary/10 hover:text-primary transition-all duration-200"
+										aria-label={copy.shareLinkedIn}
+									>
+										<Share2 className="h-4 w-4" />
+									</a>
+								</div>
+							</div>
+						</div>
+					</footer>
+
+					{/* Related Posts Section */}
+					{relatedPosts.length > 0 && (
+						<section class="mt-24">
+							<h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+								<span class="h-8 w-1 bg-primary rounded-full"></span>
+								{copy.related}
+							</h2>
+							<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+								{relatedPosts.map(p => <PostCard post={p} lang={lang} />)}
+							</div>
+						</section>
+					)}
+				</main>
+
+				{/* Sidebar (Table of Contents) */}
+				<aside class="hidden lg:block lg:col-span-4 pl-8">
+					<div class="sticky top-24 space-y-8">
+						{/* Table of Contents Card */}
+						{tocItems.length > 0 && (
+							<div class="rounded-xl border border-border/40 bg-card/30 backdrop-blur-sm p-6 shadow-sm">
+								<h3 class="font-semibold text-foreground mb-4 flex items-center gap-2">
+									<span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+									{copy.onThisPage}
+								</h3>
+								<div class="toc-scroll-container max-h-[calc(100vh-200px)] overflow-y-auto pr-2 custom-scrollbar">
+									<TableOfContents client:load items={tocItems} />
+								</div>
+							</div>
+						)}
+					</div>
+				</aside>
+			</div>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.custom-scrollbar::-webkit-scrollbar {
+		width: 4px;
+	}
+	.custom-scrollbar::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	.custom-scrollbar::-webkit-scrollbar-thumb {
+		background: hsl(var(--muted));
+		border-radius: 4px;
+	}
+	.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+		background: hsl(var(--muted-foreground));
+	}
+</style>

@@ -7,9 +7,12 @@ import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { ExternalLink } from 'lucide-react';
 import type { Project, ProjectCategory } from '@/types';
 
-import { projectsConfig, uiStrings, projectCategories as categories } from '@/lib/config';
+import { projectCategories as categories } from '@/lib/config';
+import { configFor } from '@/lib/config-i18n';
+import type { Locale } from '@/lib/i18n';
 
-export function ProjectsClient() {
+export function ProjectsClient({ lang = 'en' }: { lang?: Locale }) {
+  const { projectsConfig, uiStrings } = configFor(lang);
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
   const { ref: sectionRef, isIntersecting: isInView } = useIntersectionObserver<HTMLElement>({
     threshold: 0.1,
@@ -132,7 +135,7 @@ export function ProjectsClient() {
           >
             <AnimatePresence>
               {filteredProjects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} variants={itemVariants} />
+                <ProjectCard key={project.id} project={project} index={index} variants={itemVariants} lang={lang} />
               ))}
             </AnimatePresence>
           </motion.div>
@@ -146,9 +149,11 @@ interface ProjectCardProps {
   project: Project;
   index?: number;
   variants?: any;
+  lang?: Locale;
 }
 
-export function ProjectCard({ project, index, variants }: ProjectCardProps) {
+export function ProjectCard({ project, index, variants, lang = 'en' }: ProjectCardProps) {
+  const { uiStrings } = configFor(lang);
   const shouldReduceMotion = useSafeReducedMotion();
   const impact = project.achievements.find((achievement) => achievement.startsWith('Result:'))
     ?? project.achievements[project.achievements.length - 1];

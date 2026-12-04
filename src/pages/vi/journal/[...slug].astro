@@ -1,0 +1,26 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import JournalPostPage from '@/components/pages/JournalPostPage.astro';
+import { getLangFromId, stripLangFromId } from '@/lib/i18n';
+
+export async function getStaticPaths() {
+	const logs = await getCollection('journal');
+
+	const bySlug = new Map<string, CollectionEntry<'journal'>>();
+	for (const log of logs) {
+		const slug = stripLangFromId(log.id);
+		const existing = bySlug.get(slug);
+		if (!existing || getLangFromId(log.id) === 'vi') bySlug.set(slug, log);
+	}
+
+	return [...bySlug.values()].map((log) => ({
+		params: { slug: stripLangFromId(log.id) },
+		props: { log },
+	}));
+}
+
+const { log } = Astro.props;
+const isFallback = getLangFromId(log.id) !== 'vi';
+---
+
+<JournalPostPage log={log} lang="vi" isFallback={isFallback} />

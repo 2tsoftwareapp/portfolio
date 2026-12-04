@@ -91,9 +91,13 @@ export function ContactFormClient({ locale = 'en' }: ContactFormClientProps) {
   // Prefill the message from ?goi=<package name> (used by service package CTAs).
   useEffect(() => {
     const prefill = () => {
-      const goi = new URLSearchParams(window.location.search).get('goi');
-      if (locale === 'vi' && goi && !getValues('message')) {
-        setValue('message', `Mình muốn hỏi về gói: ${goi}.\n\n`, { shouldValidate: false });
+      const params = new URLSearchParams(window.location.search);
+      const pkg = params.get('goi') ?? params.get('pkg');
+      if (pkg && !getValues('message')) {
+        const text = locale === 'vi'
+          ? `Mình muốn hỏi về gói: ${pkg}.\n\n`
+          : `I'd like to ask about the package: ${pkg}.\n\n`;
+        setValue('message', text, { shouldValidate: false });
       }
     };
     prefill();

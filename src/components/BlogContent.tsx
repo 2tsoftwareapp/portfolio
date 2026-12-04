@@ -4,30 +4,64 @@ import { useState, useMemo } from 'react';
 import { Search, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { PostCard } from './PostCard';
 import type { BlogPostMetadata } from '@/types';
+import type { Locale } from '@/lib/i18n';
 
 interface BlogContentProps {
     initialPosts: BlogPostMetadata[];
+    lang?: Locale;
 }
 
 const POSTS_PER_PAGE = 12;
 
-export function BlogContent({ initialPosts }: BlogContentProps) {
+const copy = {
+    en: {
+        searchPlaceholder: 'SEARCH_ARTICLES...',
+        results: 'RESULTS',
+        unit: 'UNIT',
+        units: 'UNITS',
+        category: 'CATEGORY',
+        query: 'QUERY',
+        nullResult: 'Null result',
+        emptyBody: 'No articles matching current filter parameters found.',
+        reset: 'RESET_FILTERS',
+        prev: 'PREV',
+        next: 'NEXT',
+        all: 'All',
+    },
+    vi: {
+        searchPlaceholder: 'TÌM_BÀI_VIẾT...',
+        results: 'KẾT_QUẢ',
+        unit: 'MỤC',
+        units: 'MỤC',
+        category: 'DANH_MỤC',
+        query: 'TỪ_KHÓA',
+        nullResult: 'Không có kết quả',
+        emptyBody: 'Không tìm thấy bài viết nào khớp với bộ lọc hiện tại.',
+        reset: 'XÓA_BỘ_LỌC',
+        prev: 'TRƯỚC',
+        next: 'SAU',
+        all: 'Tất cả',
+    },
+} as const;
+
+export function BlogContent({ initialPosts, lang = 'en' }: BlogContentProps) {
+    const t = copy[lang];
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState<string>('All');
+    const [selectedCategory, setSelectedCategory] = useState<string>(t.all);
     const [currentPage, setCurrentPage] = useState(1);
 
     // Extract all unique categories from tags
     // The first tag in our generated blogs is the "Skill Category" (e.g., AI & Agentic)
     const categories = useMemo(() => {
         const allCategories = new Set<string>();
-        allCategories.add('All');
+        allCategories.add(t.all);
         initialPosts.forEach((post) => {
             if (post.tags && post.tags.length > 0) {
                 allCategories.add(post.tags[0]);
             }
         });
         return Array.from(allCategories);
-    }, [initialPosts]);
+    }, [initialPosts, t.all]);
 
     // Filtering logic
     const filteredPosts = useMemo(() => {
@@ -37,11 +71,11 @@ export function BlogContent({ initialPosts }: BlogContentProps) {
                 post.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 post.tags?.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
 
-            const matchesCategory = selectedCategory === 'All' || (post.tags && post.tags[0] === selectedCategory);
+            const matchesCategory = selectedCategory === t.all || (post.tags && post.tags[0] === selectedCategory);
 
             return matchesSearch && matchesCategory;
         });
-    }, [initialPosts, searchQuery, selectedCategory]);
+    }, [initialPosts, searchQuery, selectedCategory, t.all]);
 
     // Pagination logic
     const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
@@ -70,7 +104,7 @@ export function BlogContent({ initialPosts }: BlogContentProps) {
                     <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground group-focus-within:text-foreground transition-colors" />
                     <input
                         type="text"
-                        placeholder="SEARCH_ARTICLES..."
+                        placeholder={t.searchPlaceholder}
                         className="w-full pl-6 pr-4 py-2 border-b border-transparent focus:border-foreground/30 bg-transparent focus:outline-none transition-all font-mono text-sm uppercase tracking-widest"
                         value={searchQuery}
                         onChange={handleSearch}
@@ -109,12 +143,12 @@ export function BlogContent({ initialPosts }: BlogContentProps) {
             {/* Results Count */}
             <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground px-1">
                 <p>
-                    RESULTS: {filteredPosts.length} {filteredPosts.length === 1 ? 'UNIT' : 'UNITS'}
-                    {selectedCategory !== 'All' && <span> // CATEGORY: {selectedCategory}</span>}
+                    {t.results}: {filteredPosts.length} {filteredPosts.length === 1 ? t.unit : t.units}
+                    {selectedCategory !== t.all && <span> // {t.category}: {selectedCategory}</span>}
                 </p>
                 {searchQuery && (
                     <p>
-                        QUERY: "{searchQuery}"
+                        {t.query}: "{searchQuery}"
                     </p>
                 )}
             </div>
@@ -123,7 +157,7 @@ export function BlogContent({ initialPosts }: BlogContentProps) {
             {paginatedPosts.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                     {paginatedPosts.map((post) => (
-                        <PostCard key={post.id} post={post} />
+                        <PostCard key={post.id} post={post} lang={lang} />
                     ))}
                 </div>
             ) : (
@@ -131,18 +165,18 @@ export function BlogContent({ initialPosts }: BlogContentProps) {
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-muted mb-6">
                         <Search className="h-6 w-6 text-muted-foreground opacity-50" />
                     </div>
-                    <h3 className="text-base font-bold font-mono uppercase tracking-widest mb-2">Null result</h3>
+                    <h3 className="text-base font-bold font-mono uppercase tracking-widest mb-2">{t.nullResult}</h3>
                     <p className="text-sm text-muted-foreground font-mono uppercase tracking-tight max-w-xs mx-auto">
-                        No articles matching current filter parameters found.
+                        {t.emptyBody}
                     </p>
                     <button
                         onClick={() => {
                             setSearchQuery('');
-                            setSelectedCategory('All');
+                            setSelectedCategory(t.all);
                         }}
                         className="mt-8 text-xs font-bold font-mono uppercase tracking-[0.2em] text-primary hover:text-foreground transition-colors underline underline-offset-4 decoration-primary/30 hover:decoration-foreground"
                     >
-                        RESET_FILTERS
+                        {t.reset}
                     </button>
                 </div>
             )}
@@ -159,7 +193,7 @@ export function BlogContent({ initialPosts }: BlogContentProps) {
                         className="flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest border border-border rounded-md hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
                         <ChevronLeft className="h-3 w-3" />
-                        PREV
+                        {t.prev}
                     </button>
 
                     <div className="flex items-center gap-2">
@@ -203,7 +237,7 @@ export function BlogContent({ initialPosts }: BlogContentProps) {
                         disabled={currentPage === totalPages}
                         className="flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest border border-border rounded-md hover:bg-secondary disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
-                        NEXT
+                        {t.next}
                         <ChevronRight className="h-3 w-3" />
                     </button>
                 </div>

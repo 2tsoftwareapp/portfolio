@@ -1,5 +1,13 @@
 ---
 import { appInfo } from "@/lib/config";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const rightsText = lang === 'vi' ? 'Đã đăng ký bản quyền.' : 'All rights reserved.';
 ---
 
 <!--
@@ -20,7 +28,7 @@ import { appInfo } from "@/lib/config";
       {/* Copyright */}
       <div class="text-center">
         <p class="text-muted-foreground/70">
-          {appInfo.license.copyright}. All rights reserved.
+          {appInfo.license.copyright}. {rightsText}
         </p>
       </div>
 

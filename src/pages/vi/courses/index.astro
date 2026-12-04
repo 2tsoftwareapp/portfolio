@@ -1,0 +1,20 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+export const prerender = true;
+import CoursesIndexPage from '@/components/pages/CoursesIndexPage.astro';
+import { getLangFromId, stripLangFromId } from '@/lib/i18n';
+
+const allCourses = await getCollection('courses', ({ data }) => data.published === true);
+
+// Prefer vi translations, fall back to the en originals.
+const bySlug = new Map<string, CollectionEntry<'courses'>>();
+for (const course of allCourses) {
+	const slug = stripLangFromId(course.id);
+	const existing = bySlug.get(slug);
+	if (!existing || getLangFromId(course.id) === 'vi') bySlug.set(slug, course);
+}
+
+const sortedCourses = [...bySlug.values()].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<CoursesIndexPage lang="vi" courses={sortedCourses} />

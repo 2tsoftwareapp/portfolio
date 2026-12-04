@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { getLangFromId, stripLangFromId } from './i18n';
 
 export interface GraphNode {
   id: string;
@@ -14,8 +15,8 @@ export interface GraphLink {
 }
 
 export async function getGraphData() {
-  const blogPosts = await getCollection('blog', ({ data }) => data.published === true);
-  const journalPosts = await getCollection('journal');
+  const blogPosts = await getCollection('blog', ({ data, id }) => data.published === true && getLangFromId(id) === 'en');
+  const journalPosts = await getCollection('journal', ({ id }) => getLangFromId(id) === 'en');
   
   const nodes: GraphNode[] = [];
   const nodeIds = new Set<string>();
@@ -32,19 +33,19 @@ export async function getGraphData() {
 
   // Process Blog Posts
   blogPosts.forEach(post => {
-    addNode(post.id, post.data.title, 'blog', 15, 1);
+    addNode(stripLangFromId(post.id), post.data.title, 'blog', 15, 1);
     post.data.tags?.forEach(tag => {
       tagSet.add(tag);
-      links.push({ source: post.id, target: `tag-${tag}` });
+      links.push({ source: stripLangFromId(post.id), target: `tag-${tag}` });
     });
   });
 
   // Process Journal Posts
   journalPosts.forEach(post => {
-    addNode(post.id, post.data.title, 'journal', 10, 2);
+    addNode(stripLangFromId(post.id), post.data.title, 'journal', 10, 2);
     post.data.tags?.forEach(tag => {
       tagSet.add(tag);
-      links.push({ source: post.id, target: `tag-${tag}` });
+      links.push({ source: stripLangFromId(post.id), target: `tag-${tag}` });
     });
   });
 

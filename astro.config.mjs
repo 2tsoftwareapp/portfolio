@@ -35,6 +35,14 @@ export default defineConfig({
   }),
   integrations: [react(), mdx(), sitemap()],
 
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'vi'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+
   vite: {
     plugins: [
       /** @type {any} */ (tailwindcss()),

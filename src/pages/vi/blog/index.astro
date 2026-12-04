@@ -1,0 +1,31 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+export const prerender = true;
+import BlogIndexPage from '@/components/pages/BlogIndexPage.astro';
+import { getLangFromId, stripLangFromId } from '@/lib/i18n';
+
+const posts = await getCollection('blog', ({ data }) => data.published === true);
+
+// Prefer vi translations, fall back to the en originals.
+const bySlug = new Map<string, CollectionEntry<'blog'>>();
+for (const post of posts) {
+	const slug = stripLangFromId(post.id);
+	const existing = bySlug.get(slug);
+	if (!existing || getLangFromId(post.id) === 'vi') bySlug.set(slug, post);
+}
+
+const sortedPosts = [...bySlug.values()].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const mappedPosts = sortedPosts.map(post => ({
+	id: stripLangFromId(post.id),
+	title: post.data.title,
+	date: post.data.date.toISOString(),
+	description: post.data.description,
+	published: post.data.published,
+	tags: post.data.tags,
+	author: post.data.author,
+	coverImage: post.data.coverImage,
+}));
+---
+
+<BlogIndexPage lang="vi" posts={mappedPosts} />

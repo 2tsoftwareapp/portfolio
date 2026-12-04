@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { TechRadarClient } from '@/components/TechRadarClient';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'Tech Radar | Engineering Strategy',
+    description: 'A visualization of my technology portfolio and strategic choices.',
+    subtitle: 'Adopt, Trial, Assess, Hold. A strategic view of the technologies I use and evaluate.',
+    footnote: 'Based on the ThoughtWorks Tech Radar methodology. Positions are illustrative of my current focus and experience level.',
+  },
+  vi: {
+    title: 'Tech Radar | Chiến lược công nghệ',
+    description: 'Trực quan hóa danh mục công nghệ và lựa chọn chiến lược của mình.',
+    subtitle: 'Adopt, Trial, Assess, Hold. Góc nhìn chiến lược về các công nghệ mình đang dùng và đánh giá.',
+    footnote: 'Dựa trên phương pháp Tech Radar của ThoughtWorks. Vị trí thể hiện trọng tâm và mức kinh nghiệm hiện tại.',
+  },
+}[lang];
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <main class="min-h-screen py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <header class="mb-16 text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold font-mono tracking-tight mb-6">/tech-radar</h1>
+        <p class="text-muted-foreground font-mono text-base uppercase tracking-widest max-w-xl mx-auto">
+          {copy.subtitle}
+        </p>
+      </header>
+
+      <TechRadarClient client:load />
+
+      <div class="mt-20 pt-12 border-t border-border text-center">
+        <p class="text-sm text-muted-foreground font-mono max-w-2xl mx-auto">
+          {copy.footnote}
+        </p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

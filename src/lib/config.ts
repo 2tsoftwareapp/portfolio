@@ -609,14 +609,14 @@ export const awards: Award[] = [
 ];
 
 export const navLinks = [
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Now', href: '/now/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'Tech Radar', href: '/tech-radar/' },
-  { label: 'Services', href: '/services/' },
-  { label: 'Contact', href: '/#contact' },
+  { key: 'experience', label: 'Experience', href: '/#experience' },
+  { key: 'projects', label: 'Projects', href: '/#projects' },
+  { key: 'skills', label: 'Skills', href: '/#skills' },
+  { key: 'now', label: 'Now', href: '/now/' },
+  { key: 'blog', label: 'Blog', href: '/blog/' },
+  { key: 'techRadar', label: 'Tech Radar', href: '/tech-radar/' },
+  { key: 'services', label: 'Services', href: '/services/' },
+  { key: 'contact', label: 'Contact', href: '/#contact' },
 ];
 
 export const uiStrings = {

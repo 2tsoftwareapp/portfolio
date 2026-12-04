@@ -4,9 +4,11 @@ import { motion, type Variants } from 'framer-motion';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { Quote } from 'lucide-react';
-import { testimonialsData } from '@/lib/config';
+import { configFor } from '@/lib/config-i18n';
+import type { Locale } from '@/lib/i18n';
 
-export function TestimonialsClient() {
+export function TestimonialsClient({ lang = 'en' }: { lang?: Locale }) {
+  const { testimonialsData } = configFor(lang);
   const { ref: sectionRef, isIntersecting: isInView } = useIntersectionObserver<HTMLElement>({
     threshold: 0.1,
     freezeOnceVisible: true,

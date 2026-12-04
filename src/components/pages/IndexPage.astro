@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { HeroClient } from '@/components/Hero.client';
+import { LiveWorkFloatClient } from '@/components/LiveWorkFloat.client';
+import { SkillsClient } from '@/components/Skills.client';
+import { ExperienceClient } from '@/components/Experience.client';
+import { CertificatesClient } from '@/components/Certificates.client';
+import { GitHubStatsClient } from '@/components/GitHubStats.client';
+import { TestimonialsClient } from '@/components/Testimonials.client';
+import { ProjectsClient } from '@/components/Projects.client';
+import { ContactFormClient } from '@/components/ContactForm.client';
+import { configFor } from '@/lib/config-i18n';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'en' } = Astro.props;
+const { uiStrings, personalInfo } = configFor(lang);
+---
+
+<BaseLayout schemaType="Profile" lang={lang} description={personalInfo.bio}>
+	<main id="main-content" class="min-h-screen relative" aria-label="Dao Quang Truong professional portfolio">
+		<HeroClient client:load lang={lang} />
+		<LiveWorkFloatClient client:load />
+		<SkillsClient client:visible lang={lang} />
+		<ExperienceClient client:visible lang={lang} />
+		<CertificatesClient client:visible lang={lang} />
+		<GitHubStatsClient client:visible lang={lang} />
+		<TestimonialsClient client:visible lang={lang} />
+		<ProjectsClient client:visible lang={lang} />
+
+		<!-- Contact Section -->
+		<section id="contact" aria-labelledby="contact-heading" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-border">
+			<div class="max-w-7xl mx-auto">
+				<div class="mb-16">
+					<div class="mb-4 flex items-center gap-4">
+						<span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+							[07 // TRANSMISSION]
+						</span>
+						<div class="h-px flex-1 bg-border" aria-hidden="true" />
+					</div>
+					<h2 id="contact-heading" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3">
+						{uiStrings.contact.title}
+					</h2>
+					<p class="text-sm text-muted-foreground uppercase tracking-widest font-mono">
+						{uiStrings.contact.subtitle}
+					</p>
+				</div>
+				<ContactFormClient client:visible locale={lang} />
+			</div>
+		</section>
+	</main>
+</BaseLayout>

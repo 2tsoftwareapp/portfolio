@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
 import { personalInfo, workExperience, projectsConfig, skillsConfig, certificatesData, testimonialsData, awards, navLinks, seo, uiStrings, liveWork, projectCategories } from '@/lib/config';
 import { getCollection } from 'astro:content';
+import { getLangFromId, stripLangFromId } from '@/lib/i18n';
 
 export const prerender = false;
 
 export const GET: APIRoute = async () => {
-  const blogPosts = await getCollection('blog', ({ data }) => data.published === true);
-  const journalEntries = await getCollection('journal');
+  const blogPosts = await getCollection('blog', ({ data, id }) => data.published === true && getLangFromId(id) === 'en');
+  const journalEntries = await getCollection('journal', ({ id }) => getLangFromId(id) === 'en');
 
   const markdownContent = generatePortfolioMarkdown(blogPosts, journalEntries);
 
@@ -207,7 +208,7 @@ ${project.achievements.map((achievement: string) => `- ${achievement}`).join('\n
 
 ${blogPosts.map((post, index) => `### ${index + 1}. ${post.data.title}
 
-**Slug**: \`${post.id}\`
+**Slug**: \`${stripLangFromId(post.id)}\`
 **Date**: ${post.data.date.toISOString().split('T')[0]}
 **Description**: ${post.data.description}
 **Tags**: ${post.data.tags?.join(', ') || 'None'}
@@ -222,7 +223,7 @@ ${blogPosts.map((post, index) => `### ${index + 1}. ${post.data.title}
 
 ${journalEntries.slice(0, 50).map((entry, index) => `### ${index + 1}. ${entry.data.title}
 
-**Slug**: \`${entry.id}\`
+**Slug**: \`${stripLangFromId(entry.id)}\`
 **Date**: ${entry.data.date.toISOString().split('T')[0]}
 **Type**: ${entry.data.type}
 **Tags**: ${entry.data.tags?.join(', ') || 'None'}

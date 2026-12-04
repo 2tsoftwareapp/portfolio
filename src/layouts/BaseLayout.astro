@@ -11,6 +11,7 @@ import Footer from "@/components/Footer.astro";
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
 import { getCollection } from 'astro:content';
+import { getLangFromId, localizePath, stripLangFromId, type Locale } from '@/lib/i18n';
 
 interface Props {
 	title?: string;
@@ -20,7 +21,7 @@ interface Props {
 	schemaType?: 'WebSite' | 'Article' | 'Profile' | 'Person';
 	publishDate?: Date;
 	tags?: string[];
-	lang?: string;
+	lang?: Locale;
 	/** Bypasses the ` | ${seo.title}` suffix for the <title> tag. */
 	fullTitle?: string;
 }
@@ -42,26 +43,37 @@ const documentTitle = fullTitle ?? (title === seo.title ? title : `${title} | ${
 // Calculate dynamic OG image for articles
 let ogImage = propImage || seo.image;
 if (article) {
-    const path = Astro.url.pathname.replace(/^\/|\/$/g, '');
+    const path = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/^vi\//, '');
     if (path.startsWith('blog/') || path.startsWith('journal/')) {
         ogImage = `/og/${path}.png`;
     }
 }
 
-const posts = await getCollection('blog', ({ data }) => data.published === true);
+// For the palette: prefer entries in the current locale, fall back to any other.
+const preferLang = <T extends { id: string }>(entries: T[]) => {
+  const bySlug = new Map<string, T>();
+  for (const entry of entries) {
+    const slug = stripLangFromId(entry.id);
+    const existing = bySlug.get(slug);
+    if (!existing || getLangFromId(entry.id) === lang) bySlug.set(slug, entry);
+  }
+  return [...bySlug.values()];
+};
 
-const journal = await getCollection('journal');
+const posts = preferLang(await getCollection('blog', ({ data }) => data.published === true));
+
+const journal = preferLang(await getCollection('journal'));
 
 const blogPosts = posts.map(post => ({
   title: post.data.title,
-  slug: post.id,
+  slug: stripLangFromId(post.id),
   description: post.data.description,
   type: 'blog' as const,
 }));
 
 const journalPosts = journal.map(post => ({
   title: post.data.title,
-  slug: post.id,
+  slug: stripLangFromId(post.id),
   description: post.data.summary || '',
   type: 'journal' as const,
 }));
@@ -69,6 +81,12 @@ const journalPosts = journal.map(post => ({
 const allPosts = [...blogPosts, ...journalPosts];
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || CANONICAL_SITE_URL);
+const siteBase = Astro.site || CANONICAL_SITE_URL;
+const unlocalizedPath = Astro.url.pathname.replace(/^\/vi(?=\/|$)/, '') || '/';
+const alternateUrls = {
+	en: new URL(unlocalizedPath, siteBase),
+	vi: new URL(localizePath(unlocalizedPath, 'vi'), siteBase),
+};
 ---
 
 <!doctype html>
@@ -81,6 +99,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || CANONICAL_SITE_UR
 
 		<!-- Canonical URL -->
 		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Language alternates -->
+		<link rel="alternate" hreflang="en" href={alternateUrls.en} />
+		<link rel="alternate" hreflang="vi" href={alternateUrls.vi} />
+		<link rel="alternate" hreflang="x-default" href={alternateUrls.en} />
 
 		<!-- Primary Meta Tags -->
 		<title>{documentTitle}</title>
@@ -122,13 +145,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || CANONICAL_SITE_UR
 	<body class="bg-background text-foreground antialiased min-h-screen flex flex-col">
 		<ReadingProgress client:load />
 		<GridBackground />
-		<Navigation client:load transition:persist />
+		<Navigation client:load transition:persist lang={lang} />
 		<main class="flex-1">
 			<slot />
 		</main>
 		<ScrollToTopClient client:load transition:persist />
-		<CommandPalette client:idle transition:persist posts={allPosts} />
+		<CommandPalette client:idle transition:persist posts={allPosts} lang={lang} />
 		<CodeCopy />
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>

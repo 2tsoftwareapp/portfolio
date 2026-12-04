@@ -1,0 +1,26 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CoursePage from '@/components/pages/CoursePage.astro';
+import { getLangFromId, stripLangFromId } from '@/lib/i18n';
+export const prerender = true;
+
+export async function getStaticPaths() {
+	const courses = await getCollection('courses');
+
+	const bySlug = new Map<string, CollectionEntry<'courses'>>();
+	for (const course of courses) {
+		const slug = stripLangFromId(course.id);
+		const existing = bySlug.get(slug);
+		if (!existing || getLangFromId(course.id) === 'vi') bySlug.set(slug, course);
+	}
+
+	return [...bySlug.values()].map((course) => ({
+		params: { slug: stripLangFromId(course.id) },
+		props: { course },
+	}));
+}
+
+const { course } = Astro.props;
+---
+
+<CoursePage course={course} lang="vi" />
