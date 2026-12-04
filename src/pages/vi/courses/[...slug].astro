@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 }
 
 const { course } = Astro.props;
+const isFallback = getLangFromId(course.id) !== 'vi';
 ---
 
-<CoursePage course={course} lang="vi" />
+<CoursePage course={course} lang="vi" isFallback={isFallback} />

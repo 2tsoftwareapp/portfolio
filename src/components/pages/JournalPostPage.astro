@@ -28,7 +28,7 @@ const copy = {
 }[lang];
 ---
 
-<BaseLayout title={log.data.title} description={log.data.summary} lang={lang}>
+<BaseLayout title={log.data.title} description={log.data.summary} lang={lang} noindex={isFallback}>
 	<main class="min-h-screen py-24 px-4 sm:px-6 lg:px-8 relative">
 		<div class="max-w-3xl mx-auto">
 			{/* Back Button */}

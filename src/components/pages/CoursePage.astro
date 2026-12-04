@@ -8,9 +8,10 @@ import { localizePath, type Locale } from '@/lib/i18n';
 interface Props {
   course: CollectionEntry<'courses'>;
   lang?: Locale;
+  isFallback?: boolean;
 }
 
-const { course, lang = 'en' } = Astro.props;
+const { course, lang = 'en', isFallback = false } = Astro.props;
 const { Content } = await render(course);
 
 const copy = {
@@ -56,6 +57,7 @@ const totalLessons = course.data.modules?.reduce((acc: number, m: { lessons: str
   description={course.data.description}
   image={course.data.coverImage || seo.image}
   lang={lang}
+  noindex={isFallback}
 >
   <div class="min-h-screen">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-24">

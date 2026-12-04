@@ -93,6 +93,23 @@ body {
   background-attachment: fixed;
 }
 
+/* Hero entrance: CSS-driven so above-the-fold text paints without waiting for JS hydration */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-enter 0.5s ease-out forwards;
+}
+
 /* === Swiss Industrial Developer Styles === */
 
 .blog-card {

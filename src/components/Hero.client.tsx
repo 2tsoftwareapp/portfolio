@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useSafeReducedMotion } from '@/hooks/useSafeReducedMotion';
 import { ArrowRight, Mail, Download, MapPin } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -88,30 +88,6 @@ export function HeroClient({
     return () => clearTimeout(timer);
   }, [typingText, isDeleting, phraseIndex, resolvedTypingPhrases]);
 
-  // Animation variants
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0 : 0.5,
-        ease: 'easeOut',
-      },
-    },
-  };
-
   return (
     <section
       id="hero"
@@ -129,48 +105,43 @@ export function HeroClient({
         </div>
 
         <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
-          <motion.div
-            className="max-w-3xl text-left"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.div
-              className="inline-flex items-center gap-3 text-xs font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground"
-              variants={itemVariants}
+          <div className="max-w-3xl text-left">
+            <div
+              className="hero-enter inline-flex items-center gap-3 text-xs font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground"
+              style={{ animationDelay: '0.1s' }}
             >
               <span className="bg-primary text-primary-foreground px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-[0.2em]">
                 SPEC.00
               </span>
               {uiStrings.hero.eyebrow}
-            </motion.div>
+            </div>
 
-            <motion.h1
+            <h1
               id="hero-title"
-              className="mt-6 text-5xl font-bold tracking-[-0.06em] text-foreground sm:text-6xl lg:text-8xl"
-              variants={itemVariants}
+              className="hero-enter mt-6 text-5xl font-bold tracking-[-0.06em] text-foreground sm:text-6xl lg:text-8xl"
+              style={{ animationDelay: '0.3s' }}
             >
               {resolvedTitle}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              className="mt-5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
-              variants={itemVariants}
+            <p
+              className="hero-enter mt-5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              style={{ animationDelay: '0.5s' }}
             >
               {personalInfo.role}
-            </motion.p>
+            </p>
 
-            <motion.p
-              className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
-              variants={itemVariants}
+            <p
+              className="hero-enter mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
+              style={{ animationDelay: '0.7s' }}
             >
               {resolvedSubtitle}
-            </motion.p>
+            </p>
 
-            <motion.ul
+            <ul
               aria-label={uiStrings.hero.focusLabel}
-              className="mt-8 grid sm:grid-cols-2 border-t border-l border-border"
-              variants={itemVariants}
+              className="hero-enter mt-8 grid sm:grid-cols-2 border-t border-l border-border"
+              style={{ animationDelay: '0.9s' }}
             >
               {personalInfo.focusAreas.map((area, index) => (
                 <li
@@ -183,11 +154,11 @@ export function HeroClient({
                   <span>{area}</span>
                 </li>
               ))}
-            </motion.ul>
+            </ul>
 
-            <motion.div
-              className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap"
-              variants={itemVariants}
+            <div
+              className="hero-enter mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap"
+              style={{ animationDelay: '1.1s' }}
             >
               {resolvedCtaButtons.map((button, index) => (
                 <motion.a
@@ -208,11 +179,11 @@ export function HeroClient({
                   )}
                 </motion.a>
               ))}
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground"
-              variants={itemVariants}
+            <div
+              className="hero-enter mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-xs text-muted-foreground"
+              style={{ animationDelay: '1.3s' }}
             >
               <a className="inline-flex items-center gap-2 hover:text-primary transition-colors" href={`mailto:${personalInfo.email}`}>
                 <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -238,15 +209,12 @@ export function HeroClient({
                   </a>
                 ))}
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          <motion.aside
+          <aside
             aria-label={uiStrings.hero.snapshotLabel}
-            className="relative overflow-hidden rounded-none border border-border bg-card p-0 shadow-none"
-            variants={itemVariants}
-            initial="hidden"
-            animate="visible"
+            className="hero-enter relative overflow-hidden rounded-none border border-border bg-card p-0 shadow-none"
           >
             <div className="border-b border-border bg-secondary/60 px-6 py-3 flex items-center justify-between gap-3">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">
@@ -288,32 +256,27 @@ export function HeroClient({
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
-          </motion.aside>
+          </aside>
         </div>
 
-        <motion.div
-          className="mt-12 border border-border bg-card px-4 py-3 font-mono text-xs flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
-          variants={itemVariants}
-          initial="hidden"
-          animate="visible"
+        <div
+          className="hero-enter mt-12 border border-border bg-card px-4 py-3 font-mono text-xs flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
           data-testid="typing-animation"
         >
           <span className="uppercase tracking-[0.2em] text-muted-foreground">
             Current technical lens
           </span>
-          <span className="text-foreground" aria-live="polite">
+          <span className="text-foreground" aria-hidden="true">
             {typingText}
             <span className="ml-1.5 inline-block h-4 w-2 animate-pulse bg-primary align-middle" aria-hidden="true" />
           </span>
-        </motion.div>
+        </div>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:block"
-        initial={{ opacity: 0, y: -6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.4 }}
+      <div
+        className="hero-enter absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:block"
+        style={{ animationDelay: '1s' }}
       >
         <a
           href="#skills"
@@ -321,7 +284,7 @@ export function HeroClient({
         >
           [SCROLL // ↓]
         </a>
-      </motion.div>
+      </div>
     </section>
   );
 }

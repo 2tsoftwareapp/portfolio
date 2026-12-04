@@ -1,0 +1,28 @@
+# Dao Quang Truong — Portfolio
+
+> Fullstack engineer at VietIS (Hanoi, Vietnam) with 6+ years building web, mobile, and desktop products. Works with NestJS, PostgreSQL, Next.js, React, Flutter, and Docker. Available for freelance work.
+
+## Machine-readable profile
+
+- [Portfolio as Markdown](https://truongsoftware.com/api/portfolio.md): complete profile for AI agents — skills, work experience, projects, blog index
+- [RSS feed](https://truongsoftware.com/rss.xml): latest blog posts (English)
+- [Sitemap](https://truongsoftware.com/sitemap-index.xml): all indexable pages
+
+## Sections
+
+- [Blog](https://truongsoftware.com/blog/): technical articles (English)
+- [Journal](https://truongsoftware.com/journal/): working notes and weekly reviews
+- [Courses](https://truongsoftware.com/courses/): SEO courses
+- [Services (EN)](https://truongsoftware.com/services/): freelance web services, USD pricing
+- [Services (VI)](https://truongsoftware.com/vi/services/): dịch vụ làm web freelance, giá VND
+- [Tech Radar](https://truongsoftware.com/tech-radar/): technology adoption radar
+
+## Languages
+
+- English (default): https://truongsoftware.com/
+- Vietnamese: https://truongsoftware.com/vi/ (partial — untranslated posts fall back to English content with a notice)
+
+## Contact
+
+- Email: truongdq.dev@gmail.com
+- GitHub: https://github.com/2tsoftwareapp

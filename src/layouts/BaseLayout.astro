@@ -24,6 +24,8 @@ interface Props {
 	lang?: Locale;
 	/** Bypasses the ` | ${seo.title}` suffix for the <title> tag. */
 	fullTitle?: string;
+	/** Emit <meta name="robots" content="noindex,follow"> (e.g. untranslated fallback pages). */
+	noindex?: boolean;
 }
 
 const {
@@ -36,6 +38,7 @@ const {
 	publishDate,
 	tags,
 	fullTitle,
+	noindex = false,
 } = Astro.props;
 
 const documentTitle = fullTitle ?? (title === seo.title ? title : `${title} | ${seo.title}`);
@@ -99,6 +102,7 @@ const alternateUrls = {
 
 		<!-- Canonical URL -->
 		<link rel="canonical" href={canonicalURL} />
+		{noindex && <meta name="robots" content="noindex,follow" />}
 
 		<!-- Language alternates -->
 		<link rel="alternate" hreflang="en" href={alternateUrls.en} />
