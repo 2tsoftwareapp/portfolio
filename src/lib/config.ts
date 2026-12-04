@@ -615,6 +615,7 @@ export const navLinks = [
   { label: 'Now', href: '/now/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Tech Radar', href: '/tech-radar/' },
+  { label: 'Services', href: '/services/' },
   { label: 'Contact', href: '/#contact' },
 ];
 

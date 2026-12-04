@@ -20,17 +20,24 @@ interface Props {
 	schemaType?: 'WebSite' | 'Article' | 'Profile' | 'Person';
 	publishDate?: Date;
 	tags?: string[];
+	lang?: string;
+	/** Bypasses the ` | ${seo.title}` suffix for the <title> tag. */
+	fullTitle?: string;
 }
 
-const { 
-	title = seo.title, 
-	description = seo.description, 
+const {
+	title = seo.title,
+	description = seo.description,
 	image: propImage,
+	lang = 'en',
 	article = false,
 	schemaType,
 	publishDate,
-	tags
+	tags,
+	fullTitle,
 } = Astro.props;
+
+const documentTitle = fullTitle ?? (title === seo.title ? title : `${title} | ${seo.title}`);
 
 // Calculate dynamic OG image for articles
 let ogImage = propImage || seo.image;
@@ -65,7 +72,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || CANONICAL_SITE_UR
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -76,7 +83,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || CANONICAL_SITE_UR
 		<link rel="canonical" href={canonicalURL} />
 
 		<!-- Primary Meta Tags -->
-		<title>{title === seo.title ? title : `${title} | ${seo.title}`}</title>
+		<title>{documentTitle}</title>
 		<meta name="title" content={title} />
 		<meta name="description" content={description} />
 
