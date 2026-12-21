@@ -214,7 +214,7 @@ export const workExperience: Experience[] = [
     id: 'blameo',
     role: 'Software Engineer / Team Leader',
     company: 'Blameo (Outsourcing for Viettel Group)',
-    period: 'Jun 2022 – Feb 2026',
+    period: 'Jun 2022 – Feb 2024',
     achievements: [
       'Engineering Leadership: Led and mentored a cross-functional team of 8 engineers. Scaled the engineering department by designing a rigorous technical interview framework and established a structured mentorship program for interns.',
       'Backend Architecture: Refactored legacy Node.js services reducing API latency by 50% and improving system reliability during peak loads.',
@@ -245,7 +245,35 @@ export const workExperience: Experience[] = [
 ];
 
 export const projectsConfig: Project[] = [
-
+  {
+    id: 'lachong-calendar',
+    title: 'Lạc Hồng – Vietnamese Lunar Calendar',
+    role: 'Fullstack Developer',
+    period: '2026 – Present',
+    description: 'Flutter app for the Vietnamese lunar calendar with events, memos, notes, a timeline and push notifications, backed by a FastAPI + PostgreSQL service. Live on the app stores; latest release v2.2.1 (build 67, Dec 2026).',
+    techStack: ['Flutter', 'Dart', 'Riverpod', 'Firebase', 'FastAPI', 'Python', 'PostgreSQL', 'Redis', 'Docker', 'GitLab CI'],
+    categories: ['Mobile', 'Product'],
+    achievements: [
+      'Mobile app built with Clean Architecture (data / domain / presentation per feature) and Riverpod; Firebase Auth and Messaging for sign-in and push notifications with deep links.',
+      'v2.2.0 / v2.2.1 (Dec 2026): new app icon and logo, in-app account deletion with Sign in with Apple token revocation, profile view/edit, and fixes for checklist ticks and coalesced event/memo/profile writes.',
+      'FastAPI backend with access/refresh-token flow, Alembic migrations, Docker Compose staging and prod profiles, and legacy-API compatibility for already-released app versions.',
+    ],
+  },
+  {
+    id: 'qltx-driver-management',
+    title: 'Xe Lạc Hồng – Driver & Trip Management Platform',
+    role: 'Fullstack Developer',
+    period: 'Aug 2026 – Present',
+    description: 'Driver and fleet management system: a Flutter mobile app for drivers and fleet owners, a NestJS API, and Next.js admin and web surfaces in one pnpm/Turborepo monorepo. Live on the app stores since 1.0.0 (7 Dec 2026); mobile is now at 1.2.0 (build 111).',
+    techStack: ['Flutter', 'Dart', 'NestJS', 'TypeScript', 'Next.js', 'PostgreSQL', 'Redis', 'OpenAPI', 'Riverpod', 'Firebase', 'Turborepo', 'pnpm'],
+    categories: ['Mobile', 'Web', 'Product'],
+    achievements: [
+      'Trip scheduling and booking with per-trip bills, personal and group ownership, driver receivables ledger and payroll amounts.',
+      'Fleet-owner subscription packages with ten capacity levels (monthly, yearly, lifetime) and signed webhook handling; driver groups, ranks and badges.',
+      'Payment QR management: upload, server-side QR text extraction, on-phone QR rendering and disk caching (Dec 2026).',
+      'Single PostgreSQL schema and OpenAPI contract with generated clients shared by mobile, admin and web.',
+    ],
+  },
   {
     id: 'rateconflow',
     title: 'RateConFlow',

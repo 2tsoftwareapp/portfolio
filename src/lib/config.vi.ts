@@ -170,7 +170,7 @@ export const workExperienceVi: Experience[] = [
     id: 'blameo',
     role: 'Kỹ sư phần mềm / Team Leader',
     company: 'Blameo (Outsourcing cho Viettel Group)',
-    period: 'Tháng 6/2022 – Tháng 2/2026',
+    period: 'Tháng 6/2022 – Tháng 2/2024',
     achievements: [
       'Lãnh đạo kỹ thuật: Dẫn dắt và mentor team đa chức năng 8 kỹ sư. Mở rộng phòng kỹ thuật qua khung phỏng vấn kỹ thuật chặt chẽ và chương trình mentorship cho thực tập sinh.',
       'Kiến trúc backend: Refactor các service Node.js cũ, giảm 50% độ trễ API và tăng độ tin cậy khi tải cao.',
@@ -281,6 +281,25 @@ const baseProjects: Record<string, Partial<Project>> = {
       'Bỏ bước chuyển byte UTF-8 để .length của JS và chỉ số patch khớp nhau.',
       'Serialize URI an toàn surrogate (%uXXXX) cho ký tự astral.',
       'API typed công khai với applyPatches, makePatches và các helper delta.',
+    ],
+  },
+  'lachong-calendar': {
+    title: 'Lạc Hồng – Lịch Vạn Niên',
+    description: 'Ứng dụng Flutter lịch âm Việt Nam với sự kiện, ghi nhớ, ghi chú, timeline và thông báo đẩy, backend FastAPI + PostgreSQL. Đã lên store; bản mới nhất v2.2.1 (build 67, 12/2026).',
+    achievements: [
+      'App mobile theo Clean Architecture (data / domain / presentation cho từng feature) với Riverpod; Firebase Auth và Messaging cho đăng nhập, push notification và deep link.',
+      'v2.2.0 / v2.2.1 (12/2026): icon và logo mới, xóa tài khoản trong app kèm thu hồi token Sign in with Apple, màn hình xem/sửa hồ sơ, sửa lỗi tick checklist và gộp ghi sự kiện/memo/hồ sơ.',
+      'Backend FastAPI với refresh token, migration Alembic, profile staging/prod bằng Docker Compose và tương thích API cũ cho các bản app đã phát hành.',
+    ],
+  },
+  'qltx-driver-management': {
+    title: 'Xe Lạc Hồng – Nền tảng quản lý tài xế & chuyến xe',
+    description: 'Hệ thống quản lý tài xế và đội xe: app Flutter cho tài xế/chủ xe, API NestJS, admin và web Next.js trong một monorepo pnpm/Turborepo. Đã lên store từ bản 1.0.0 (07/12/2026); mobile hiện ở 1.2.0 (build 111).',
+    achievements: [
+      'Điều phối và đặt chuyến, hóa đơn theo từng chuyến, sở hữu cá nhân/nhóm, sổ công nợ tài xế và nhập số tiền lương.',
+      'Gói thuê bao cho chủ xe với mười mức sức chứa (tháng, năm, trọn đời) và xử lý webhook có chữ ký; nhóm tài xế, hạng và huy hiệu.',
+      'Quản lý QR thanh toán: tải lên, API đọc nội dung QR, vẽ QR trên điện thoại và cache ảnh trên đĩa (12/2026).',
+      'Một schema PostgreSQL và một hợp đồng OpenAPI với client sinh tự động dùng chung cho mobile, admin và web.',
     ],
   },
   'vietis-school-ocr': {
