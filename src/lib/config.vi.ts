@@ -219,7 +219,7 @@ const baseProjects: Record<string, Partial<Project>> = {
     description: 'Công cụ chụp màn hình native bằng Rust cho macOS, Linux và Windows: chụp vùng, chú thích, OCR và quay màn hình tùy chọn. Không dùng Electron.',
     achievements: [
       'Bản mới nhất: v0.4.3 (11/2026).',
-      'Chụp và chú thích native đa nền tảng, có OCR.',
+      'Chụp, chụp cuộn và chú thích native đa nền tảng, có OCR.',
       'Phát hành qua GitHub releases và Homebrew tap.',
     ],
   },
@@ -283,7 +283,7 @@ const baseProjects: Record<string, Partial<Project>> = {
   },
   rnui: {
     title: 'RNUI — Registry component React Native',
-    description: 'Component registry tương thích shadcn cho React Native (iOS + Android): component được copy vào dự án nên bạn sở hữu code. 83 component, biến thể NativeWind và Uniwind, 7 theme. Demo: https://rnui.vercel.app.',
+    description: 'Component registry tương thích shadcn cho React Native (iOS + Android): component được copy vào dự án nên bạn sở hữu code. 83 component, biến thể NativeWind và Uniwind, 7 theme. Demo: https://rnui.pages.dev.',
     achievements: [
       'Cài component bằng shadcn CLI hoặc RNUI CLI.',
       '83 component cho input, điều hướng, phản hồi, hiển thị dữ liệu, overlay và layout.',
@@ -342,7 +342,7 @@ const baseProjects: Record<string, Partial<Project>> = {
     description: 'Bộ agent skill QA cho Claude Code, Codex và Antigravity, từ kiểm thử thủ công đến tự động hóa.',
     achievements: [
       'Viết và review mù test case từ spec, giữ mã case xuyên suốt tới báo cáo.',
-      'Kiểm tra API và database, tự động hóa UI, báo lỗi, retest và báo cáo release.',
+      'Kiểm tra API và database, tự động hóa UI, thu bằng chứng lỗi trên web, API, mobile và desktop, viết báo cáo retest và release.',
     ],
   },
   'super-agent': {

@@ -299,7 +299,7 @@ export const projectsConfig: Project[] = [
     categories: ['Open Source', 'Product'],
     achievements: [
       'Latest release: v0.4.3 (Nov 2026).',
-      'Cross-platform native capture and annotation, with OCR.',
+      'Cross-platform native capture, scrolling capture and annotation, with OCR.',
       'Distributed via GitHub releases and a Homebrew tap.',
     ],
     link: 'https://github.com/2tsoftwareapp/quickshort',
@@ -314,7 +314,7 @@ export const projectsConfig: Project[] = [
     categories: ['Open Source', 'Product'],
     achievements: [
       'Writes and blind-reviews test cases from a spec, with case IDs carried into reports.',
-      'Checks APIs and databases, automates UI cases and reports bugs, retests and releases.',
+      'Checks APIs and databases, automates UI cases, captures bug evidence on web, API, mobile and desktop, and writes retest and release reports.',
     ],
     link: 'https://github.com/2tsoftwareapp/qa-skills',
   },
@@ -467,7 +467,7 @@ export const projectsConfig: Project[] = [
     title: 'RNUI — React Native Component Registry',
     role: 'Author & Maintainer',
     period: 'Mar 2026 – Present',
-    description: 'A shadcn-compatible component registry for React Native (iOS + Android): components are copied into your project, so you own the code. 83 components, NativeWind and Uniwind variants, 7 brand themes. Demo: https://rnui.vercel.app.',
+    description: 'A shadcn-compatible component registry for React Native (iOS + Android): components are copied into your project, so you own the code. 83 components, NativeWind and Uniwind variants, 7 brand themes. Demo: https://rnui.pages.dev.',
     techStack: ['React Native', 'TypeScript', 'NativeWind', 'Uniwind', 'shadcn CLI', 'Bun'],
     categories: ['Mobile', 'Open Source'],
     achievements: [
