@@ -209,31 +209,25 @@ const baseProjects: Record<string, Partial<Project>> = {
     ],
   },
   'ai-agentic-systems': {
-    description: 'Công việc độc lập về workflow AI cho lập trình viên và phương pháp multi-agent cho vòng đời phát triển phần mềm. Công trình công khai trong mảng này gồm aix.',
+    description: 'Công việc độc lập về workflow AI cho lập trình viên và phương pháp multi-agent cho vòng đời phát triển phần mềm. Công trình công khai trong mảng này gồm Super Agent và qa-skills.',
     achievements: [
       'Dự án cá nhân, không thuộc công ty hay tổ chức nào.',
-      'Công trình liên quan công khai: aix — pipeline spec-kit chạy local trên desktop với các cổng phê duyệt.',
-    ],
-  },
-  aix: {
-    description: 'Ứng dụng desktop Tauri (Rust + React) biến workflow spec-kit thành pipeline local: specify, clarify, plan, tasks, implement, với cổng phê duyệt của con người.',
-    achievements: [
-      'Pipeline local specify → clarify → plan → tasks → implement với cổng phê duyệt.',
-      'Hỗ trợ nhiều nhà cung cấp model và tìm kiếm code lai.',
+      'Công trình liên quan công khai: Super Agent — pipeline spec-kit chạy local trên desktop với các cổng phê duyệt.',
     ],
   },
   quickshort: {
     description: 'Công cụ chụp màn hình native bằng Rust cho macOS, Linux và Windows: chụp vùng, chú thích, OCR và quay màn hình tùy chọn. Không dùng Electron.',
     achievements: [
+      'Bản mới nhất: v0.4.3 (11/2026).',
       'Chụp và chú thích native đa nền tảng, có OCR.',
       'Phát hành qua GitHub releases và Homebrew tap.',
     ],
   },
   'db-pro': {
-    description: 'IDE cơ sở dữ liệu desktop native cho PostgreSQL và SQLite, viết bằng Rust với egui/eframe (không WebView, không Node runtime). README mô tả đây là bản 0.1.0 release candidate, chưa sẵn sàng phát hành công khai.',
+    description: 'IDE cơ sở dữ liệu desktop native viết bằng Rust với GPUI, không WebView, không Node runtime. PostgreSQL, SQLite và MongoDB được kiểm chứng kỹ nhất. Chưa có bản phát hành công khai.',
     achievements: [
       'IDE desktop native không WebView và không Node runtime.',
-      'Trạng thái: 0.1.0 release candidate; chưa sẵn sàng phát hành công khai.',
+      'Trạng thái: đang phát triển, chưa phát hành công khai.',
     ],
   },
   tirai: {
@@ -243,12 +237,6 @@ const baseProjects: Record<string, Partial<Project>> = {
       'Xuất MP4 có phụ đề và báo cáo HTML, Excel, JUnit.',
     ],
   },
-  matchnext: {
-    description: 'Bản viết lại glob matching kiểu picomatch, chống ReDoS và không dùng RegExp. README cho biết package chưa publish lên npm.',
-    achievements: [
-      'Matcher có giới hạn bước, không compile glob sang RegExp.',
-    ],
-  },
   templatenext: {
     description: 'Template engine compile-to-JS cho Node.js và edge runtime. Ngữ pháp khép kín compile thành hàm JavaScript chỉ chứa JSON literal và định danh do parser sở hữu, nên text template không bao giờ trở thành code.',
     achievements: [
@@ -256,31 +244,6 @@ const baseProjects: Record<string, Partial<Project>> = {
       'Sinh code chỉ phát ra literal đã JSON-stringify và định danh của parser, không bao giờ phát text template thô.',
       'Escape HTML mặc định; output thô yêu cầu brand SafeHtml hỗ trợ bởi WeakSet.',
       'precompile() và load() cho runtime chặn new Function như Workers và Vercel Edge.',
-    ],
-  },
-  semvernext: {
-    description: 'Parser và evaluator SemVer 2.0.0 không phụ thuộc cho TypeScript, kiểm chứng với fixture node-semver 7.8.6, có explain() chỉ rõ nhánh range thất bại.',
-    achievements: [
-      '1.392 ca parse range và 133 ca increment khớp với node-semver 7.8.6.',
-      'explain() nêu tên comparator thất bại và các loại trừ theo chính sách prerelease.',
-      'Không runtime dependency; hỗ trợ cả ESM và CommonJS cho Node >= 20 và Bun.',
-    ],
-  },
-  jsondiffnext: {
-    description: 'Lớp bọc an toàn trên ba engine diff JSON. Mỗi diff là bundle version-1 ghim bằng SHA-256 của canonical JSON RFC 8785, áp dụng nguyên tử trên bản clone.',
-    achievements: [
-      'Một API duy nhất trên fast-json-patch, jsondiffpatch và rfc6902.',
-      'Bundle forward/inverse có hash-guard; apply và revert đều stage trên clone.',
-      'Giới hạn khối lượng và độ sâu, kèm fallback thay thế root có kiểm soát.',
-      '349 test bao phủ hash guard, chính sách engine và bất biến an toàn.',
-    ],
-  },
-  textdiffnext: {
-    description: 'Bản viết lại UTF-16-native của Google diff-match-patch cho JavaScript. Diff, match và patch giữ tọa độ code-unit; surrogate pair serialize thành %uXXXX thay vì byte UTF-8.',
-    achievements: [
-      'Bỏ bước chuyển byte UTF-8 để .length của JS và chỉ số patch khớp nhau.',
-      'Serialize URI an toàn surrogate (%uXXXX) cho ký tự astral.',
-      'API typed công khai với applyPatches, makePatches và các helper delta.',
     ],
   },
   'lachong-calendar': {
@@ -319,11 +282,12 @@ const baseProjects: Record<string, Partial<Project>> = {
     ],
   },
   rnui: {
-    description: 'Component registry và hệ UI tương thích shadcn cho React Native (iOS + Android). README hiện liệt kê 83 component, biến thể NativeWind và Uniwind, cùng 7 theme. Demo: https://rnui.vercel.app. npm: @truongdq01/ui.',
+    title: 'RNUI — Registry component React Native',
+    description: 'Component registry tương thích shadcn cho React Native (iOS + Android): component được copy vào dự án nên bạn sở hữu code. 83 component, biến thể NativeWind và Uniwind, 7 theme. Demo: https://rnui.vercel.app.',
     achievements: [
-      'Thách thức: Xây thư viện UI React Native chuẩn production phục vụ cả người dùng design-system (styled) lẫn người tùy biến style (headless).',
-      'Giải pháp: Kiến trúc hai lớp — @truongdq01/headless (logic/state/a11y, không style) + @truongdq01/ui (styled, bọc headless). Thêm @truongdq01/tokens (design token) và @truongdq01/themes (preset đa brand). Quản lý monorepo Turborepo với Changesets.',
-      'Kết quả: README công khai hiện liệt kê 83 component, biến thể NativeWind và Uniwind, và 7 theme.',
+      'Cài component bằng shadcn CLI hoặc RNUI CLI.',
+      '83 component cho input, điều hướng, phản hồi, hiển thị dữ liệu, overlay và layout.',
+      'Hai biến thể style (NativeWind, Uniwind) và 7 theme.',
     ],
   },
   'example-react': {
@@ -364,6 +328,46 @@ const baseProjects: Record<string, Partial<Project>> = {
       'Thách thức: Ứng dụng thi trực tuyến ổn định cho Nhật, có offline.',
       'Giải pháp: Phát triển app bằng React Native, kiến trúc offline-first dùng Realm DB để cache và đồng bộ dữ liệu.',
       'Kết quả: Ra mắt thành công, luồng thi phức tạp chạy mượt.',
+    ],
+  },
+  'disk-timeline': {
+    description: 'Cho biết thư mục nào đã phình ra trên ổ đĩa: ghi dung lượng thư mục theo lịch và so sánh hai lần quét bất kỳ. Chạy trên macOS, Windows, Linux; dữ liệu file nằm trên máy của bạn.',
+    achievements: [
+      'So sánh hai ngày bất kỳ, xem lịch sử từng thư mục, treemap và thay đổi ở mức file.',
+      'Cảnh báo khi dung lượng tăng nhanh hoặc sắp đầy; xuất so sánh ra HTML, CSV hoặc JSON.',
+      'Đã phát hành cho macOS, Windows và Linux (v1.1.0, 01/2027).',
+    ],
+  },
+  'qa-skills': {
+    description: 'Bộ agent skill QA cho Claude Code, Codex và Antigravity, từ kiểm thử thủ công đến tự động hóa.',
+    achievements: [
+      'Viết và review mù test case từ spec, giữ mã case xuyên suốt tới báo cáo.',
+      'Kiểm tra API và database, tự động hóa UI, báo lỗi, retest và báo cáo release.',
+    ],
+  },
+  'super-agent': {
+    description: 'Ứng dụng desktop và daemon chạy nền (Rust, Tauri, React) thực thi workflow spec-kit bằng model tích hợp hoặc coding agent bên ngoài, có cổng phê duyệt của con người. Bản xem trước sớm.',
+    achievements: [
+      'Pipeline specify → plan → tasks → implement với cổng phê duyệt.',
+      'Daemon tách rời vẫn chạy tiếp khi đóng hoặc mở lại cửa sổ app.',
+      'Dùng được với Claude Code, Codex, Gemini CLI, OpenCode và có tìm kiếm code lai.',
+    ],
+  },
+  'slack-lite': {
+    description: 'Slack client desktop local-first cho mục đích cá nhân, viết bằng Tauri 2 và Rust, tìm kiếm được khi offline. Dự án độc lập, không liên kết với Slack.',
+    achievements: [
+      'Nhắn tin realtime, có hàng đợi gửi khi mất mạng.',
+      'Tìm kiếm toàn văn không phân biệt dấu trên cache SQLite local.',
+    ],
+  },
+  'js-libraries': {
+    title: 'Thư viện JavaScript: matchnext, semvernext, jsondiffnext, textdiffnext',
+    description: 'Bốn thư viện nhỏ cho glob matching, SemVer range, diff/patch JSON và diff văn bản, ưu tiên hành vi an toàn, dễ đoán.',
+    achievements: [
+      'matchnext: glob matching giới hạn bước, không dùng RegExp.',
+      'jsondiffnext: bundle patch có hash-guard, áp dụng nguyên tử.',
+      'textdiffnext: chỉ số diff và patch khớp với độ dài chuỗi JavaScript.',
+      'semvernext: explain() chỉ rõ vì sao range không khớp.',
     ],
   },
 };

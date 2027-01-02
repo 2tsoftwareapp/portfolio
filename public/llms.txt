@@ -17,6 +17,14 @@
 - [Services (VI)](https://truongsoftware.com/vi/services/): dịch vụ làm web freelance, giá VND
 - [Tech Radar](https://truongsoftware.com/tech-radar/): technology adoption radar
 
+## Projects
+
+- [Disk Timeline](https://disk-timeline.2tsoftware.app/): shows what grew on your disk (macOS, Windows, Linux)
+- [Quickshort](https://github.com/2tsoftwareapp/quickshort): native Rust screenshot, annotation and OCR tool
+- [qa-skills](https://github.com/2tsoftwareapp/qa-skills): QA agent skills for Claude Code, Codex and Antigravity
+- [TIRAI](https://github.com/2tsoftwareapp/TIRAI): test evidence recorder for AI agents
+- [Super Agent](https://github.com/2tsoftwareapp/super-agent): spec-kit desktop app for coding agents
+
 ## Languages
 
 - English (default): https://truongsoftware.com/
