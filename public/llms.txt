@@ -1,6 +1,6 @@
 # Dao Quang Truong — Portfolio
 
-> Fullstack engineer at VietIS (Hanoi, Vietnam) with 6+ years building web, mobile, and desktop products. Works with NestJS, PostgreSQL, Next.js, React, Flutter, and Docker. Available for freelance work.
+> Fullstack engineer at VietIS (Hanoi, Vietnam) with 6+ years building web, mobile, and desktop products. Works with NestJS, PostgreSQL, Next.js, React, Flutter, Rust, and Docker. Available for freelance work.
 
 ## Machine-readable profile
 
@@ -24,6 +24,10 @@
 - [qa-skills](https://github.com/2tsoftwareapp/qa-skills): QA agent skills for Claude Code, Codex and Antigravity
 - [TIRAI](https://github.com/2tsoftwareapp/TIRAI): test evidence recorder for AI agents
 - [Super Agent](https://github.com/2tsoftwareapp/super-agent): spec-kit desktop app for coding agents
+- [DB Pro](https://github.com/2tsoftwareapp/db-pro): native database IDE in Rust (in development)
+- [RNUI](https://rnui.pages.dev): React Native component registry
+- [example-react](https://github.com/2tsoftwareapp/example-react): TanStack full demo dashboard
+- [dotagents](https://github.com/2tsoftwareapp/dotagents): workflow and memory framework for AI coding agents
 
 ## Languages
 

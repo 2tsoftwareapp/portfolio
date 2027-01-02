@@ -30,7 +30,7 @@ export const navLabelsVi: Record<string, string> = {
 export const personalInfoVi = {
   ...personalInfo,
   role: 'Kỹ sư Fullstack tại VietIS',
-  bio: 'Kỹ sư fullstack tại VietIS với 6 năm kinh nghiệm làm sản phẩm web, mobile và desktop. Công việc hiện tại dùng NestJS, PostgreSQL, Next.js và C#, gồm nền tảng quản lý trường học và chấm thi OCR cho thị trường Nhật cùng hệ thống báo cáo ERP doanh nghiệp. Trước đó làm ở Blameo (outsourcing cho Viettel Group), CMC Global và NTQ Solution. Công việc độc lập gồm RateConFlow và các công cụ AI cho lập trình viên.',
+  bio: 'Kỹ sư fullstack tại VietIS với 6 năm kinh nghiệm làm sản phẩm web, mobile và desktop. Công việc hiện tại dùng NestJS, PostgreSQL, Next.js và C#, gồm nền tảng quản lý trường học và chấm thi OCR cho thị trường Nhật cùng hệ thống báo cáo ERP doanh nghiệp. Trước đó làm ở Blameo (outsourcing cho Viettel Group), CMC Global và NTQ Solution. Công việc độc lập gồm Disk Timeline, Quickshort, qa-skills, TIRAI, Super Agent, DB Pro và các công cụ AI cho lập trình viên.',
   location: 'Hà Nội, Việt Nam',
   focusAreas: [
     'Kỹ thuật ứng dụng full-stack',
@@ -201,6 +201,38 @@ export const workExperienceVi: Experience[] = [
 ];
 
 const baseProjects: Record<string, Partial<Project>> = {
+  'dotagents': {
+    description: 'Bộ workflow, skill và bộ nhớ dùng chung cho các AI coding agent: bộ nhớ là một kho kiến thức có thể tìm kiếm, kiểm chứng, cập nhật và quản lý phiên bản, tách lớp global và theo dự án.',
+    achievements: [
+      'Skill cho cả vòng đời: làm rõ yêu cầu, thiết kế, lập trình, kiểm thử và review code.',
+      'Review thiết kế và code được giao cho một subagent mới, chỉ đọc tài liệu hoặc diff.',
+    ],
+  },
+  'senior-automation-template': {
+    description: 'Template và quy trình cho tester manual chuyển lên senior automation tại thị trường Việt Nam: thực hành API và SQL, Page Object Model gọn và regression nhanh.',
+    achievements: [
+      'Template Playwright TypeScript gồm page object, helper API và dữ liệu test độc lập.',
+      'Lộ trình 90 ngày từ API, SQL đến tự động hóa 10–15 luồng chính.',
+    ],
+  },
+  'gh-star': {
+    description: 'Công cụ dòng lệnh không phụ thuộc thư viện ngoài, tìm repository GitHub theo số sao, tên và thời gian, hiển thị dạng thẻ màu hoặc xuất báo cáo JSON, Markdown.',
+    achievements: [
+      'Chạy trên Node.js 18+, không cần cài thêm dependency.',
+    ],
+  },
+  'hyprland-macos-ui': {
+    description: 'Giao diện desktop Hyprland lấy cảm hứng từ macOS, ghép từ các phần nhỏ thay thế được: thanh trên, Dynamic Island, dock, launcher kiểu Spotlight, thông báo và theme.',
+    achievements: [
+      'Mỗi phần cài hoặc gỡ độc lập, có tài liệu design system và hỗ trợ giảm chuyển động.',
+    ],
+  },
+  'data-centric-ml': {
+    description: 'Công cụ workflow và agent skill để xây dữ liệu huấn luyện chất lượng có quản lý phiên bản và fine-tune model nhỏ, chỉ nhận phiên bản mới khi chỉ số mục tiêu tăng đo được. Đang ở giai đoạn đầu; bài toán demo là sinh tin nhắn nhóm tiếng Việt.',
+    achievements: [
+      'Bao gồm định nghĩa bài toán, thu thập, làm sạch và chấm điểm, quản lý phiên bản dữ liệu và huấn luyện.',
+    ],
+  },
   rateconflow: {
     description: 'Sản phẩm logistics trích xuất dữ liệu từ PDF rate-confirmation của broker, tạo factoring packet và tích hợp QuickBooks Online.',
     achievements: [

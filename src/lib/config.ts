@@ -17,7 +17,7 @@ export const CANONICAL_SITE_URL = 'https://truongsoftware.com' as const;
 export const personalInfo = {
   name: "Dao Quang Truong",
   role: "Fullstack Engineer at VietIS",
-  bio: "Fullstack engineer at VietIS with 6 years of experience building web, mobile, and desktop products. Current work uses NestJS, PostgreSQL, Next.js, and C#, including a Japanese school-management and OCR assessment platform and an enterprise ERP reporting system. Earlier roles include Blameo (outsourcing for Viettel Group), CMC Global, and NTQ Solution. Independent work includes RateConFlow and AI-assisted developer tools.",
+  bio: "Fullstack engineer at VietIS with 6 years of experience building web, mobile, and desktop products. Current work uses NestJS, PostgreSQL, Next.js, and C#, including a Japanese school-management and OCR assessment platform and an enterprise ERP reporting system. Earlier roles include Blameo (outsourcing for Viettel Group), CMC Global, and NTQ Solution. Independent products include Disk Timeline, Quickshort, qa-skills, TIRAI, Super Agent and DB Pro.",
   location: "Hanoi, Vietnam",
   phone: "(+84) 96 906 9035",
   email: "truongdq.dev@gmail.com",
@@ -133,7 +133,7 @@ export const skillsConfig = {
       subSections: [
         {
           label: 'Core',
-          skills: ['TypeScript', 'React', 'Next.js', 'TanStack', 'React Native', 'Electron.js', 'Vue.js', 'Flutter', 'Nuxt.js'],
+          skills: ['TypeScript', 'React', 'Next.js', 'TanStack', 'React Native', 'Tauri', 'Electron.js', 'Vue.js', 'Flutter', 'Nuxt.js'],
           highlight: 'Advanced in building unified cross-platform solutions across Web, Mobile, and Desktop.'
         },
         {
@@ -151,7 +151,7 @@ export const skillsConfig = {
       subSections: [
         {
           label: 'Backend',
-          skills: ['Node.js (NestJS/Express)', 'C#', 'Python', 'PostgreSQL']
+          skills: ['Node.js (NestJS/Express)', 'C#', 'Python', 'Rust', 'PostgreSQL']
         },
         {
           label: 'Infrastructure',
@@ -246,35 +246,6 @@ export const workExperience: Experience[] = [
 
 export const projectsConfig: Project[] = [
   {
-    id: 'lachong-calendar',
-    title: 'Lạc Hồng – Vietnamese Lunar Calendar',
-    role: 'Fullstack Developer',
-    period: '2026 – Present',
-    description: 'Flutter app for the Vietnamese lunar calendar with events, memos, notes, a timeline and push notifications, backed by a FastAPI + PostgreSQL service. Live on the app stores; latest release v2.2.1 (build 67, Dec 2026).',
-    techStack: ['Flutter', 'Dart', 'Riverpod', 'Firebase', 'FastAPI', 'Python', 'PostgreSQL', 'Redis', 'Docker', 'GitLab CI'],
-    categories: ['Mobile', 'Product'],
-    achievements: [
-      'Mobile app built with Clean Architecture (data / domain / presentation per feature) and Riverpod; Firebase Auth and Messaging for sign-in and push notifications with deep links.',
-      'v2.2.0 / v2.2.1 (Dec 2026): new app icon and logo, in-app account deletion with Sign in with Apple token revocation, profile view/edit, and fixes for checklist ticks and coalesced event/memo/profile writes.',
-      'FastAPI backend with access/refresh-token flow, Alembic migrations, Docker Compose staging and prod profiles, and legacy-API compatibility for already-released app versions.',
-    ],
-  },
-  {
-    id: 'qltx-driver-management',
-    title: 'Xe Lạc Hồng – Driver & Trip Management Platform',
-    role: 'Fullstack Developer',
-    period: 'Aug 2026 – Present',
-    description: 'Driver and fleet management system: a Flutter mobile app for drivers and fleet owners, a NestJS API, and Next.js admin and web surfaces in one pnpm/Turborepo monorepo. Live on the app stores since 1.0.0 (7 Dec 2026); mobile is now at 1.2.0 (build 111).',
-    techStack: ['Flutter', 'Dart', 'NestJS', 'TypeScript', 'Next.js', 'PostgreSQL', 'Redis', 'OpenAPI', 'Riverpod', 'Firebase', 'Turborepo', 'pnpm'],
-    categories: ['Mobile', 'Web', 'Product'],
-    achievements: [
-      'Trip scheduling and booking with per-trip bills, personal and group ownership, driver receivables ledger and payroll amounts.',
-      'Fleet-owner subscription packages with ten capacity levels (monthly, yearly, lifetime) and signed webhook handling; driver groups, ranks and badges.',
-      'Payment QR management: upload, server-side QR text extraction, on-phone QR rendering and disk caching (Dec 2026).',
-      'Single PostgreSQL schema and OpenAPI contract with generated clients shared by mobile, admin and web.',
-    ],
-  },
-  {
     id: 'disk-timeline',
     title: 'Disk Timeline',
     role: 'Author',
@@ -290,6 +261,20 @@ export const projectsConfig: Project[] = [
     link: 'https://disk-timeline.2tsoftware.app/',
   },
   {
+    id: 'qa-skills',
+    title: 'qa-skills',
+    role: 'Author',
+    period: 'Dec 2026 – Present',
+    description: 'QA agent skills for Claude Code, Codex and Antigravity, covering manual testing through automation.',
+    techStack: ['Python', 'SQL', 'Agent Skills'],
+    categories: ['Open Source', 'Product'],
+    achievements: [
+      'Writes and blind-reviews test cases from a spec, with case IDs carried into reports.',
+      'Checks APIs and databases, automates UI cases, captures bug evidence on web, API, mobile and desktop, and writes retest and release reports.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/qa-skills',
+  },
+  {
     id: 'quickshort',
     title: 'Quickshort',
     role: 'Author',
@@ -303,20 +288,6 @@ export const projectsConfig: Project[] = [
       'Distributed via GitHub releases and a Homebrew tap.',
     ],
     link: 'https://github.com/2tsoftwareapp/quickshort',
-  },
-  {
-    id: 'qa-skills',
-    title: 'qa-skills',
-    role: 'Author',
-    period: 'Dec 2026 – Present',
-    description: 'QA agent skills for Claude Code, Codex and Antigravity, covering manual testing through automation.',
-    techStack: ['Python', 'SQL', 'Agent Skills'],
-    categories: ['Open Source', 'Product'],
-    achievements: [
-      'Writes and blind-reviews test cases from a spec, with case IDs carried into reports.',
-      'Checks APIs and databases, automates UI cases, captures bug evidence on web, API, mobile and desktop, and writes retest and release reports.',
-    ],
-    link: 'https://github.com/2tsoftwareapp/qa-skills',
   },
   {
     id: 'tirai',
@@ -348,48 +319,6 @@ export const projectsConfig: Project[] = [
     link: 'https://github.com/2tsoftwareapp/super-agent',
   },
   {
-    id: 'slack-lite',
-    title: 'Slack Lite',
-    role: 'Author',
-    period: 'Dec 2026 – Present',
-    description: 'A local-first desktop Slack client for personal use, built with Tauri 2 and Rust with offline search. Independent project, not affiliated with Slack.',
-    techStack: ['Tauri', 'Rust', 'React', 'TypeScript', 'SQLite'],
-    categories: ['Open Source'],
-    achievements: [
-      'Realtime messaging with a durable offline outbox.',
-      'Accent-insensitive full-text search over a local SQLite cache.',
-    ],
-    link: 'https://github.com/2tsoftwareapp/slack-lite',
-  },
-  {
-    id: 'rateconflow',
-    title: 'RateConFlow',
-    role: 'Author',
-    period: '2026 – Present',
-    description: 'Logistics product for broker rate-confirmation PDF extraction, factoring packets, and QuickBooks Online.',
-    techStack: ['Next.js'],
-    categories: ['Web', 'Product'],
-    achievements: [
-      'Extracts data from broker rate confirmation PDFs.',
-      'Builds factoring packets and integrates with QuickBooks Online.',
-    ],
-    // link removed 2027-01-02: rateconflow.2tsoftware.app failed the TLS handshake
-  },
-  {
-    id: 'ai-agentic-systems',
-    title: 'AI & Agentic Systems',
-    role: 'Personal project',
-    period: 'Jan 2024 – Present',
-    description: 'Independent work on AI-assisted developer workflows and multi-agent approaches to the software development lifecycle. Public work in this area includes Super Agent and qa-skills.',
-    techStack: ['TypeScript', 'Rust', 'Tauri'],
-    categories: ['Product'],
-    achievements: [
-      'Personal project, not a company or employer.',
-      'Public related work: Super Agent, a local spec-kit desktop pipeline with approval gates.',
-    ],
-    link: 'https://github.com/2tsoftwareapp/super-agent',
-  },
-  {
     id: 'db-pro',
     title: 'DB Pro',
     role: 'Author',
@@ -402,37 +331,6 @@ export const projectsConfig: Project[] = [
       'Status: in development; no public release yet.',
     ],
     link: 'https://github.com/2tsoftwareapp/db-pro',
-  },
-  {
-    id: 'js-libraries',
-    title: 'JavaScript libraries: matchnext, semvernext, jsondiffnext, textdiffnext',
-    role: 'Author',
-    period: 'Nov 2026',
-    description: 'Four small libraries for glob matching, SemVer ranges, JSON diff/patch and text diff, each focused on predictable and safe behaviour.',
-    techStack: ['TypeScript', 'JavaScript', 'Node.js'],
-    categories: ['Open Source'],
-    achievements: [
-      'matchnext: step-budgeted glob matching without RegExp.',
-      'jsondiffnext: hash-guarded patch bundles applied atomically.',
-      'textdiffnext: diff and patch indices that agree with JavaScript string length.',
-      'semvernext: explain() names why a version range failed.',
-    ],
-    link: 'https://github.com/2tsoftwareapp?tab=repositories&q=next',
-  },
-  {
-    id: 'templatenext',
-    title: 'TemplateNext',
-    role: 'Author',
-    period: 'Nov 2026',
-    description: 'A compile-to-JS template engine for Node.js and edge runtimes. A closed grammar compiles to a JavaScript function whose body holds only JSON literals and parser-owned identifiers, so template text never becomes code.',
-    techStack: ['JavaScript', 'Node.js', 'Template Engine'],
-    categories: [],
-    achievements: [
-      'Closed grammar with interpolation, loops, conditionals, partials, filters, and helpers; no JS blocks.',
-      'Code generation emits only JSON-stringified literals and parser-owned identifiers, never raw template text.',
-      'HTML escaping by default; raw output requires a SafeHtml brand backed by a WeakSet.',
-      'precompile() and load() for runtimes that block new Function, such as Workers and Vercel Edge.',
-    ],
   },
   {
     id: 'vietis-school-ocr',
@@ -461,6 +359,49 @@ export const projectsConfig: Project[] = [
       'File Export: Implemented export and file-generation flows based on business rules and operational data.',
       'Full-stack Delivery: Built TanStack-based React interfaces and connected reporting workflows to the C# backend.',
     ],
+  },
+  {
+    id: 'qltx-driver-management',
+    title: 'Xe Lạc Hồng – Driver & Trip Management Platform',
+    role: 'Fullstack Developer',
+    period: 'Aug 2026 – Present',
+    description: 'Driver and fleet management system: a Flutter mobile app for drivers and fleet owners, a NestJS API, and Next.js admin and web surfaces in one pnpm/Turborepo monorepo. Live on the app stores since 1.0.0 (7 Dec 2026); mobile is now at 1.2.0 (build 111).',
+    techStack: ['Flutter', 'Dart', 'NestJS', 'TypeScript', 'Next.js', 'PostgreSQL', 'Redis', 'OpenAPI', 'Riverpod', 'Firebase', 'Turborepo', 'pnpm'],
+    categories: ['Mobile', 'Web', 'Product'],
+    achievements: [
+      'Trip scheduling and booking with per-trip bills, personal and group ownership, driver receivables ledger and payroll amounts.',
+      'Fleet-owner subscription packages with ten capacity levels (monthly, yearly, lifetime) and signed webhook handling; driver groups, ranks and badges.',
+      'Payment QR management: upload, server-side QR text extraction, on-phone QR rendering and disk caching (Dec 2026).',
+      'Single PostgreSQL schema and OpenAPI contract with generated clients shared by mobile, admin and web.',
+    ],
+  },
+  {
+    id: 'lachong-calendar',
+    title: 'Lạc Hồng – Vietnamese Lunar Calendar',
+    role: 'Fullstack Developer',
+    period: '2026 – Present',
+    description: 'Flutter app for the Vietnamese lunar calendar with events, memos, notes, a timeline and push notifications, backed by a FastAPI + PostgreSQL service. Live on the app stores; latest release v2.2.1 (build 67, Dec 2026).',
+    techStack: ['Flutter', 'Dart', 'Riverpod', 'Firebase', 'FastAPI', 'Python', 'PostgreSQL', 'Redis', 'Docker', 'GitLab CI'],
+    categories: ['Mobile', 'Product'],
+    achievements: [
+      'Mobile app built with Clean Architecture (data / domain / presentation per feature) and Riverpod; Firebase Auth and Messaging for sign-in and push notifications with deep links.',
+      'v2.2.0 / v2.2.1 (Dec 2026): new app icon and logo, in-app account deletion with Sign in with Apple token revocation, profile view/edit, and fixes for checklist ticks and coalesced event/memo/profile writes.',
+      'FastAPI backend with access/refresh-token flow, Alembic migrations, Docker Compose staging and prod profiles, and legacy-API compatibility for already-released app versions.',
+    ],
+  },
+  {
+    id: 'rateconflow',
+    title: 'RateConFlow',
+    role: 'Author',
+    period: '2026 – Present',
+    description: 'Logistics product for broker rate-confirmation PDF extraction, factoring packets, and QuickBooks Online.',
+    techStack: ['Next.js'],
+    categories: ['Web', 'Product'],
+    achievements: [
+      'Extracts data from broker rate confirmation PDFs.',
+      'Builds factoring packets and integrates with QuickBooks Online.',
+    ],
+    // link removed 2027-01-02: rateconflow.2tsoftware.app failed the TLS handshake
   },
   {
     id: 'rnui',
@@ -493,19 +434,115 @@ export const projectsConfig: Project[] = [
     link: 'https://example-react-brown.vercel.app'
   },
   {
-    id: 'universal-music-downloader',
-    title: 'Universal Music Downloader',
-    role: 'Fullstack Developer',
-    period: 'Present',
-    description: 'Web app for downloading music and playlists from YouTube and SoundCloud as MP3 files. Runs entirely in the browser — audio conversion powered by ffmpeg.wasm (no server-side binaries). Clean developer-aesthetic UI aligned with portfolio design system.',
-    techStack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'ffmpeg.wasm', '@ffmpeg/ffmpeg', 'TanStack Query', 'yt-dlp', 'Bun', 'Vercel'],
-    categories: ['Web'],
+    id: 'slack-lite',
+    title: 'Slack Lite',
+    role: 'Author',
+    period: 'Dec 2026 – Present',
+    description: 'A local-first desktop Slack client for personal use, built with Tauri 2 and Rust with offline search. Independent project, not affiliated with Slack.',
+    techStack: ['Tauri', 'Rust', 'React', 'TypeScript', 'SQLite'],
+    categories: ['Open Source'],
     achievements: [
-      'Challenge: Building a practical music downloader that works without server-side binaries, deployable on serverless platforms like Vercel.',
-      'Action: Replaced server-side ffmpeg-static with ffmpeg.wasm for client-side audio conversion; built unified input that auto-detects SoundCloud vs YouTube URLs; redesigned UI to match portfolio dark zinc aesthetic with JetBrains Mono typography.',
-      'Result: A fully serverless music downloader supporting single tracks, playlists, and MP3 quality selection — deployed on Vercel with zero native dependencies.',
+      'Realtime messaging with a durable offline outbox.',
+      'Accent-insensitive full-text search over a local SQLite cache.',
     ],
-    link: 'https://universal-music-downloader-truongdqdev-9126s-projects.vercel.app'
+    link: 'https://github.com/2tsoftwareapp/slack-lite',
+  },
+  {
+    id: 'dotagents',
+    title: 'dotagents — Workflow & Memory for Coding Agents',
+    role: 'Author & Maintainer',
+    period: '2026 – Present',
+    description: 'A shared workflow, skill set and memory framework for AI coding agents: memory is kept as a knowledge base that can be searched, verified, updated and version-controlled, with global and per-project layers.',
+    techStack: ['Python', 'Agent Skills', 'Markdown'],
+    categories: ['Open Source'],
+    achievements: [
+      'Lifecycle skills from requirements and design to implementation, testing and code review.',
+      'Design and code reviews are handed to a fresh subagent that sees only the document or diff.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/dotagents',
+  },
+  {
+    id: 'senior-automation-template',
+    title: 'Senior Automation VN Template',
+    role: 'Author & Maintainer',
+    period: 'Dec 2026',
+    description: 'A template and workflow for manual testers moving to senior automation in the Vietnam market: API and SQL practice, a clean Page Object Model and fast regression.',
+    techStack: ['TypeScript', 'Playwright', 'SQL'],
+    categories: ['Web', 'Open Source'],
+    achievements: [
+      'Playwright TypeScript templates with page objects, API helpers and independent test data.',
+      'A 90-day plan from API and SQL to automating 10–15 core flows.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/senior-automation-vn-template',
+  },
+  {
+    id: 'gh-star',
+    title: 'gh-star — GitHub Repository Search CLI',
+    role: 'Author & Maintainer',
+    period: 'Nov 2026 – Present',
+    description: 'A dependency-free command-line tool that finds GitHub repositories by stars, name and time, and prints them as coloured cards or exports JSON and Markdown reports.',
+    techStack: ['JavaScript', 'Node.js', 'GitHub API'],
+    categories: ['Open Source'],
+    achievements: [
+      'Runs on Node.js 18+ with no dependencies.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/gh-star',
+  },
+  {
+    id: 'hyprland-macos-ui',
+    title: 'hyprland-macos-ui',
+    role: 'Author & Maintainer',
+    period: 'Nov 2026 – Present',
+    description: 'A macOS-inspired Hyprland desktop built from small replaceable parts: top bar, Dynamic Island, dock, Spotlight-style launcher, notifications and themes.',
+    techStack: ['Python', 'GTK', 'Waybar', 'Eww', 'Hyprland'],
+    categories: ['Open Source'],
+    achievements: [
+      'Each part can be installed or removed on its own, with a documented design system and reduced-motion support.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/hyprland-macos-ui',
+  },
+  {
+    id: 'js-libraries',
+    title: 'JavaScript libraries: matchnext, semvernext, jsondiffnext, textdiffnext',
+    role: 'Author',
+    period: 'Nov 2026',
+    description: 'Four small libraries for glob matching, SemVer ranges, JSON diff/patch and text diff, each focused on predictable and safe behaviour.',
+    techStack: ['TypeScript', 'JavaScript', 'Node.js'],
+    categories: ['Open Source'],
+    achievements: [
+      'matchnext: step-budgeted glob matching without RegExp.',
+      'jsondiffnext: hash-guarded patch bundles applied atomically.',
+      'textdiffnext: diff and patch indices that agree with JavaScript string length.',
+      'semvernext: explain() names why a version range failed.',
+    ],
+    link: 'https://github.com/2tsoftwareapp?tab=repositories&q=next',
+  },
+  {
+    id: 'data-centric-ml',
+    title: 'Data-Centric ML Workflow',
+    role: 'Author & Maintainer',
+    period: 'Dec 2026 – Present',
+    description: 'Workflow tools and agent skills for building versioned, high-quality training data and fine-tuning small models, promoting a new version only when it measurably improves the target metric. Early stage; the first demo use case is Vietnamese group-chat text generation.',
+    techStack: ['Python', 'DVC', 'Agent Skills'],
+    categories: ['Open Source'],
+    achievements: [
+      'Covers task definition, collection, cleaning and scoring, data versioning and training.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/data-centric-ml-workflow',
+  },
+  {
+    id: 'ai-agentic-systems',
+    title: 'AI & Agentic Systems',
+    role: 'Personal project',
+    period: 'Jan 2024 – Present',
+    description: 'Independent work on AI-assisted developer workflows and multi-agent approaches to the software development lifecycle. Public work in this area includes Super Agent and qa-skills.',
+    techStack: ['TypeScript', 'Rust', 'Tauri'],
+    categories: ['Product'],
+    achievements: [
+      'Personal project, not a company or employer.',
+      'Public related work: Super Agent, a local spec-kit desktop pipeline with approval gates.',
+    ],
+    link: 'https://github.com/2tsoftwareapp/super-agent',
   },
   {
     id: 'netbi',
@@ -548,6 +585,36 @@ export const projectsConfig: Project[] = [
       'Action: Developed the mobile app using React Native and implemented an offline-first architecture using Realm DB for local data caching and synchronization.',
       'Result: Successfully launched the app, which handled complex exam flows smoothly.',
     ]
+  },
+  {
+    id: 'universal-music-downloader',
+    title: 'Universal Music Downloader',
+    role: 'Fullstack Developer',
+    period: 'Present',
+    description: 'Web app for downloading music and playlists from YouTube and SoundCloud as MP3 files. Runs entirely in the browser — audio conversion powered by ffmpeg.wasm (no server-side binaries). Clean developer-aesthetic UI aligned with portfolio design system.',
+    techStack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'ffmpeg.wasm', '@ffmpeg/ffmpeg', 'TanStack Query', 'yt-dlp', 'Bun', 'Vercel'],
+    categories: ['Web'],
+    achievements: [
+      'Challenge: Building a practical music downloader that works without server-side binaries, deployable on serverless platforms like Vercel.',
+      'Action: Replaced server-side ffmpeg-static with ffmpeg.wasm for client-side audio conversion; built unified input that auto-detects SoundCloud vs YouTube URLs; redesigned UI to match portfolio dark zinc aesthetic with JetBrains Mono typography.',
+      'Result: A fully serverless music downloader supporting single tracks, playlists, and MP3 quality selection — deployed on Vercel with zero native dependencies.',
+    ],
+    link: 'https://universal-music-downloader-truongdqdev-9126s-projects.vercel.app'
+  },
+  {
+    id: 'templatenext',
+    title: 'TemplateNext',
+    role: 'Author',
+    period: 'Nov 2026',
+    description: 'A compile-to-JS template engine for Node.js and edge runtimes. A closed grammar compiles to a JavaScript function whose body holds only JSON literals and parser-owned identifiers, so template text never becomes code.',
+    techStack: ['JavaScript', 'Node.js', 'Template Engine'],
+    categories: [],
+    achievements: [
+      'Closed grammar with interpolation, loops, conditionals, partials, filters, and helpers; no JS blocks.',
+      'Code generation emits only JSON-stringified literals and parser-owned identifiers, never raw template text.',
+      'HTML escaping by default; raw output requires a SafeHtml brand backed by a WeakSet.',
+      'precompile() and load() for runtimes that block new Function, such as Workers and Vercel Edge.',
+    ],
   },
 ];
 
